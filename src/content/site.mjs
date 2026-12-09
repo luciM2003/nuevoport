@@ -16,7 +16,7 @@ export const SITE = {
 export const EXPERIENCE = [
   {
     when: { en: '2023 – Present', es: '2023 – Actualidad' },
-    role: { en: 'UX/UI Designer & Front-End Developer', es: 'Diseñadora UX/UI y Desarrolladora Front-End' },
+    role: { en: 'Front-End Developer & UX/UI Designer', es: 'Desarrolladora Front-End y Diseñadora UX/UI' },
     where: { en: 'Freelance, remote', es: 'Freelance, remoto' },
     text: {
       en: 'Design and development of responsive web applications, from research and client requirements to wireframes, prototypes, reusable components and implemented interfaces in React, TypeScript and Tailwind CSS.',

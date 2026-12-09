@@ -108,7 +108,7 @@ export const PERSON = (ctx) => ({
   '@type': 'Person',
   '@id': SITE.origin + SITE.base + '#lucia-miranda',
   name: 'Lucía Miranda',
-  jobTitle: ctx.t('UX/UI Designer, Product Designer & Front-end Developer', 'Diseñadora UX/UI, de Producto y Desarrolladora Front-end'),
+  jobTitle: ctx.t('Front-end Developer, UX/UI Designer & Product Designer', 'Desarrolladora Front-end, Diseñadora UX/UI y de Producto'),
   url: SITE.origin + SITE.base,
   image: ctx.abs('assets/img/portrait-864.webp'),
   email: `mailto:${SITE.email}`,

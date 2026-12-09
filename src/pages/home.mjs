@@ -24,25 +24,25 @@ function hero(ctx) {
   const facts = [
     [t('Experience', 'Experiencia'), t('5 years', '5 años'), t('across product, UX/UI and front-end', 'entre producto, UX/UI y front-end')],
     [t('Portfolio', 'Portfolio'), t('14 projects', '14 proyectos'), t('seven told as full case studies', 'siete contados como casos completos')],
-    [t('Scope', 'Alcance'), t('End-to-end product design', 'Diseño de producto de punta a punta'), t('from discovery to design QA', 'del descubrimiento al design QA')],
-    [t('Profile', 'Perfil'), t('Research, design and code', 'Investigación, diseño y código'), t('design first, with technical depth', 'primero diseño, con base técnica')]
+    [t('Scope', 'Alcance'), t('From design to production code', 'Del diseño al código en producción'), t('React, TypeScript, Next.js and Figma', 'React, TypeScript, Next.js y Figma')],
+    [t('Profile', 'Perfil'), t('Code, design and product', 'Código, diseño y producto'), t('front-end first, with a UX/UI base', 'primero front-end, con base en UX/UI')]
   ];
-  const roles = [t('UX/UI Designer', 'Diseñadora UX/UI'), t('Product Designer', 'Diseñadora de Producto'), t('Front-end Developer', 'Desarrolladora Front-end')];
+  const roles = [t('Front-end Developer', 'Desarrolladora Front-end'), t('UX/UI Designer', 'Diseñadora UX/UI'), t('Product Designer', 'Diseñadora de Producto')];
   return `<section class="hero"><div class="wrap">
 <div class="hero-g">
 <p class="hero-av"><span class="av-d" aria-hidden="true"></span>${t('Available for new opportunities', 'Disponible para nuevas oportunidades')}<span class="av-s"> · ${t('remote, UTC−3', 'remoto, UTC−3')}</span></p>
 <h1 class="hero-h"><span class="hero-nm">Lucía Miranda<span class="vh">, </span></span><span class="hero-ro">${roles.map((r, i) => `<span style="--i:${i}">${r}${i < roles.length - 1 ? '<span class="vh">, </span>' : ''}</span>`).join('')}</span></h1>
 <figure class="hero-ph">${picture(ctx, 'portrait', { alt: t('Portrait of Lucía Miranda', 'Retrato de Lucía Miranda'), sizes: '(min-width: 1700px) 720px, (min-width: 1101px) 680px, 42vw', eager: true, art: { media: '(max-width: 700px)', name: 'portrait-face', sizes: '80px' } })}</figure>
 <div class="hero-tx"><p class="hero-st">${t(
-    `I design intuitive, scalable digital experiences that connect ${ref(1, 'user needs')}, ${ref(2, 'business goals')} and ${ref(3, 'technology')}.`,
-    `Diseño experiencias digitales intuitivas y escalables que conectan ${ref(1, 'necesidades de usuarios')}, ${ref(2, 'objetivos de negocio')} y ${ref(3, 'tecnología')}.`
+    `I build accessible, scalable web interfaces in React and TypeScript, designed to connect ${ref(1, 'user needs')}, ${ref(2, 'business goals')} and ${ref(3, 'technology')}.`,
+    `Construyo interfaces web accesibles y escalables en React y TypeScript, pensadas para conectar ${ref(1, 'necesidades de usuarios')}, ${ref(2, 'objetivos de negocio')} y ${ref(3, 'tecnología')}.`
   )}</p>
 <p class="hero-sb">${t(
-    'Five years across product management, UX/UI and front-end. I take products with many roles and edge cases from research to a working interface in React and TypeScript. Writing code keeps my designs honest about what can be built.',
-    'Cinco años entre gestión de producto, UX/UI y front-end. Llevo productos con muchos roles y casos límite de la investigación a una interfaz funcionando en React y TypeScript. Escribir código mantiene mis diseños honestos sobre lo que se puede construir.'
+    'Five years across front-end, UX/UI and product management. I take products with many roles and edge cases from research and Figma to a working interface in React and TypeScript. Designing what I build keeps the code focused on what people need.',
+    'Cinco años entre front-end, UX/UI y gestión de producto. Llevo productos con muchos roles y casos límite de la investigación y Figma a una interfaz funcionando en React y TypeScript. Diseñar lo que construyo mantiene el código enfocado en lo que la gente necesita.'
   )}</p>
 <p class="hero-ct"><a class="btn btn-go" href="#work">${t('Explore my work', 'Explorar mi trabajo')}${icon('arrow')}</a>${cvLink(ctx, t('Download résumé', 'Descargar CV'), 'btn btn-o')}<a class="tl" href="#contact">${t('Get in touch', 'Contactarme')}${icon('arrow')}</a></p>
-<p class="hero-sk"><span class="hero-sk-l">${t('Daily tools', 'Herramientas')}</span> <span>Figma</span> <span>React</span> <span>Next.js</span> <span>TypeScript</span> <span>Tailwind CSS</span> <span>Supabase</span></p></div>
+<p class="hero-sk"><span class="hero-sk-l">${t('Daily tools', 'Herramientas')}</span> <span>React</span> <span>TypeScript</span> <span>Next.js</span> <span>Tailwind CSS</span> <span>Supabase</span> <span>Figma</span></p></div>
 </div>
 <ol class="pfs" aria-label="${t('Proof for each claim', 'Prueba de cada afirmación')}">${proofs.map(([x, n, u, bg, dev, cls = ''], i) => `<li id="proof-${i + 1}" class="pf"><a href="${u}"><span class="pf-th ${cls}" aria-hidden="true" style="background:${bg}">${dev}</span><span class="pf-tx"><span class="pf-n" aria-hidden="true">${i + 1}</span><span class="pf-c">${x}</span><span class="pf-l">${n}${icon('arrow')}</span></span></a></li>`).join('')}</ol>
 <dl class="facts">${facts.map(([k, v, s]) => `<div><dt>${k}</dt><dd><b>${v}</b><span>${s}</span></dd></div>`).join('')}</dl>
@@ -169,6 +169,14 @@ function skills(ctx) {
   const cv = `${ctx.root}${SITE.cv[ctx.lang].file}`;
   // Seis capacidades. Cada método o herramienta enlaza al lugar del portfolio donde se puede comprobar.
   const groups = [
+    [t('Front-end Development', 'Desarrollo front-end'), t('Interfaces built in code, connected to real data and access rules.', 'Interfaces construidas en código, conectadas a datos y reglas de acceso reales.'), [
+      ['React, TypeScript', t('Quality Portal', 'Portal de Calidad'), c('quality-portal', '#implementation')],
+      ['Tailwind CSS, Vite', 'Padel Hub', c('padel-hub', '#implementation')],
+      ['Next.js', 'UcoBot', c('ucobot', '#implementation')],
+      ['Flutter, Supabase', 'MODO YA', c('modo-ya', '#implementation')],
+      ['HTML, CSS, JavaScript', t('Prototypes', 'Prototipos'), `${ctx.root}casos/prototipos/turno.html?lang=${ctx.lang}`],
+      [t('REST APIs', 'APIs REST'), t('Résumé', 'CV'), cv]
+    ]],
     [t('UX Research', 'Investigación UX'), t('Interviews, the tools people already use and heuristic reviews, turned into ranked questions and decisions.', 'Entrevistas, las herramientas que la gente ya usa y evaluaciones heurísticas, convertidas en preguntas priorizadas y decisiones.'), [
       [t('User research', 'Investigación con usuarios'), 'Turno', c('turno', an('research', 'investigacion'))],
       [t('Discovery with stakeholders', 'Descubrimiento con stakeholders'), 'MODO YA', c('modo-ya', '#research')],
@@ -195,14 +203,6 @@ function skills(ctx) {
       [t('Shared packages for two apps', 'Paquetes compartidos por dos apps'), 'MODO YA', c('modo-ya', '#implementation')],
       [t('Contrast audits', 'Auditorías de contraste'), 'UcoBot', c('ucobot', '#design-system')]
     ]],
-    [t('Front-end Development', 'Desarrollo front-end'), t('Interfaces built in code, connected to real data and access rules.', 'Interfaces construidas en código, conectadas a datos y reglas de acceso reales.'), [
-      ['React, TypeScript', t('Quality Portal', 'Portal de Calidad'), c('quality-portal', '#implementation')],
-      ['Tailwind CSS, Vite', 'Padel Hub', c('padel-hub', '#implementation')],
-      ['Next.js', 'UcoBot', c('ucobot', '#implementation')],
-      ['Flutter, Supabase', 'MODO YA', c('modo-ya', '#implementation')],
-      ['HTML, CSS, JavaScript', t('Prototypes', 'Prototipos'), `${ctx.root}casos/prototipos/turno.html?lang=${ctx.lang}`],
-      [t('REST APIs', 'APIs REST'), t('Résumé', 'CV'), cv]
-    ]],
     [t('Product Management', 'Gestión de producto'), t('Requirements, priorities and delivery agreed with clients and development teams.', 'Requerimientos, prioridades y entregas acordados con clientes y equipos de desarrollo.'), [
       [t('Roadmaps and backlog', 'Roadmaps y backlog'), t('Career', 'Trayectoria'), '#career'],
       ['Agile, Scrum, Kanban', t('Résumé', 'CV'), cv],
@@ -221,21 +221,21 @@ function about(ctx) {
   const { t } = ctx;
   const cert = (c) => `${ctx.root}${encodeURI(c)}`;
   const mix = [
+    t('Front-end development', 'Desarrollo front-end'),
     t('Product thinking', 'Pensamiento de producto'),
     t('Human-centered design', 'Diseño centrado en las personas'),
     t('UX research', 'Investigación UX'),
     t('Interface design', 'Diseño de interfaces'),
     'UX writing',
     t('Design systems', 'Sistemas de diseño'),
-    t('Front-end development', 'Desarrollo front-end'),
     t('Problem solving', 'Resolución de problemas')
   ];
   return `<section class="sec sec-tint" id="about" aria-labelledby="ab-h"><div class="wrap">
-<header class="sh"><p class="sh-l">${t('About', 'Sobre mí')}</p><h2 id="ab-h">${t('I came to design through product.', 'Llegué al diseño desde producto.')}</h2></header>
+<header class="sh"><p class="sh-l">${t('About', 'Sobre mí')}</p><h2 id="ab-h">${t('I came to front-end and design through product.', 'Llegué al front-end y al diseño desde producto.')}</h2></header>
 <div class="ab"><div class="ab-tx">
 <p class="lede">${t(
-    'I started in 2022 as a freelance product manager: gathering requirements, ordering priorities and keeping clients and developers talking about the same thing. In 2023 I moved into UX/UI and front-end, to decide not only what gets built but how it works.',
-    'Empecé en 2022 como product manager freelance: relevar requerimientos, ordenar prioridades y lograr que clientes y desarrolladores hablaran de lo mismo. En 2023 pasé a UX/UI y front-end, para decidir no sólo qué se construye sino cómo funciona.'
+    'I started in 2022 as a freelance product manager: gathering requirements, ordering priorities and keeping clients and developers talking about the same thing. In 2023 I moved into front-end and UX/UI, to decide not only what gets built but how it works.',
+    'Empecé en 2022 como product manager freelance: relevar requerimientos, ordenar prioridades y lograr que clientes y desarrolladores hablaran de lo mismo. En 2023 pasé al front-end y al UX/UI, para decidir no sólo qué se construye sino cómo funciona.'
   )}</p>
 <p>${t(
     'I approach a problem by looking at how people already work. In the quality portal that meant keeping the spreadsheets the team trusted. In MODO YA, letting restaurants keep selling on WhatsApp. Several times the best decision was to change less.',
@@ -270,10 +270,10 @@ function contact(ctx) {
 
 export function homePage(ctx, versions) {
   const { t } = ctx;
-  const title = t('Lucía Miranda | UX/UI, Product Designer & Front-end Developer', 'Lucía Miranda | Diseñadora UX/UI, de Producto y Front-end');
+  const title = t('Lucía Miranda | Front-end Developer & UX/UI Designer', 'Lucía Miranda | Desarrolladora Front-end y Diseñadora UX/UI');
   const description = t(
-    'UX/UI Designer, Product Designer and Front-end Developer in Argentina. SaaS, marketplaces and enterprise platforms, from research to React. Open to remote roles.',
-    'Diseñadora UX/UI, de Producto y Desarrolladora Front-end en Argentina. SaaS, marketplaces y plataformas, de la investigación a React. Abierta a roles remotos.'
+    'Front-end Developer and UX/UI Designer in Argentina. React, TypeScript and Next.js interfaces for SaaS, marketplaces and enterprise platforms, designed in Figma. Open to remote roles.',
+    'Desarrolladora Front-end y Diseñadora UX/UI en Argentina. Interfaces en React, TypeScript y Next.js para SaaS, marketplaces y plataformas, diseñadas en Figma. Abierta a roles remotos.'
   );
   return page(ctx, {
     title,
