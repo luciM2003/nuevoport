@@ -34,6 +34,47 @@
     small.addEventListener('change', fold);
   }
 
+  // ------------------------------------------------------------ encabezado y sección activa
+  const head = $('.hd');
+  if (head) {
+    let busy = false;
+    const mark = () => { busy = false; head.classList.toggle('is-sc', scrollY > 8); };
+    addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+  }
+  const navLinks = $$('.hd-n a[href*="#"]');
+  const watched = navLinks.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  if (watched.length && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const paintNav = () => {
+      // La sección activa es la última visible en la mitad superior de la pantalla.
+      const on = watched.filter((s) => seen.has(s)).pop();
+      navLinks.forEach((a) => a.classList.toggle('on', !!on && a.hash === '#' + on.id));
+    };
+    const io = new IntersectionObserver((list) => {
+      list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      paintNav();
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    watched.forEach((s) => io.observe(s));
+  }
+
+  // ------------------------------------------------------------ aparición al desplazarse
+  // Sólo si el sistema permite movimiento. Cada bloque aparece una vez y queda quieto.
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const blocks = $$('.sh, .pfs, .facts, .ft-p, .cps, .ars, .stg, .brs, .sd, .sks, .ab, .cr, .ctc-g, .ex, .cs-g, .nx');
+    const io = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    blocks.forEach((b) => {
+      // Lo que ya está en pantalla al cargar no se anima: evita un parpadeo en la primera vista.
+      if (b.getBoundingClientRect().top < innerHeight * 0.9) return;
+      b.classList.add('rv');
+      io.observe(b);
+    });
+  }
+
   // ------------------------------------------------------------ movimiento
   // Las portadas cuentan una historia en pasos. Se reproducen sólo a la vista, se pueden pausar
   // (la elección queda guardada) y arrancan quietas si el sistema pide menos movimiento o datos.

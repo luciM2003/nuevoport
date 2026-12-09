@@ -25,22 +25,24 @@ function hero(ctx) {
     [t('Experience', 'Experiencia'), t('5 years', '5 años'), t('across product, UX/UI and front-end', 'entre producto, UX/UI y front-end')],
     [t('Portfolio', 'Portfolio'), t('14 projects', '14 proyectos'), t('seven told as full case studies', 'siete contados como casos completos')],
     [t('Scope', 'Alcance'), t('End-to-end product design', 'Diseño de producto de punta a punta'), t('from discovery to design QA', 'del descubrimiento al design QA')],
-    [t('Strengths', 'Perfil'), t('UX/UI, product strategy, front-end', 'UX/UI, estrategia de producto, front-end'), t('design first, with technical depth', 'primero diseño, con base técnica')],
-    [t('Availability', 'Disponibilidad'), t('Open to international roles', 'Disponible para roles internacionales'), t('remote, from Argentina (UTC−3)', 'remoto, desde Argentina (UTC−3)')]
+    [t('Profile', 'Perfil'), t('Research, design and code', 'Investigación, diseño y código'), t('design first, with technical depth', 'primero diseño, con base técnica')]
   ];
+  const roles = [t('UX/UI Designer', 'Diseñadora UX/UI'), t('Product Designer', 'Diseñadora de Producto'), t('Front-end Developer', 'Desarrolladora Front-end')];
   return `<section class="hero"><div class="wrap">
 <div class="hero-g">
-<h1 class="hero-h"><span class="hero-nm">Lucía Miranda<span class="vh">, </span></span><span class="hero-ro">${t('Senior UX/UI & <br class="br-d"/>Product Designer', 'Diseñadora Senior <br class="br-d"/>UX/UI y de Producto')}</span></h1>
-<figure class="hero-ph">${picture(ctx, 'portrait', { alt: t('Portrait of Lucía Miranda', 'Retrato de Lucía Miranda'), sizes: '(min-width: 1101px) 420px, (min-width: 701px) 30vw, 84px', eager: true })}</figure>
+<p class="hero-av"><span class="av-d" aria-hidden="true"></span>${t('Available for new opportunities', 'Disponible para nuevas oportunidades')}<span class="av-s"> · ${t('remote, UTC−3', 'remoto, UTC−3')}</span></p>
+<h1 class="hero-h"><span class="hero-nm">Lucía Miranda<span class="vh">, </span></span><span class="hero-ro">${roles.map((r, i) => `<span style="--i:${i}">${r}${i < roles.length - 1 ? '<span class="vh">, </span>' : ''}</span>`).join('')}</span></h1>
+<figure class="hero-ph">${picture(ctx, 'portrait', { alt: t('Portrait of Lucía Miranda', 'Retrato de Lucía Miranda'), sizes: '(min-width: 1700px) 480px, (min-width: 1101px) 420px, (min-width: 701px) 34vw, 88px', eager: true })}</figure>
 <div class="hero-tx"><p class="hero-st">${t(
     `I design intuitive, scalable digital experiences that connect ${ref(1, 'user needs')}, ${ref(2, 'business goals')} and ${ref(3, 'technology')}.`,
     `Diseño experiencias digitales intuitivas y escalables que conectan ${ref(1, 'necesidades de usuarios')}, ${ref(2, 'objetivos de negocio')} y ${ref(3, 'tecnología')}.`
   )}</p>
 <p class="hero-sb">${t(
-    'Five years across product management, UX/UI and front-end. I work on products with many roles and many edge cases, from research to implementation. Writing code keeps my designs honest about what can be built.',
-    'Cinco años entre gestión de producto, UX/UI y front-end. Trabajo en productos con muchos roles y muchos casos límite, de la investigación a la implementación. Escribir código mantiene mis diseños honestos sobre lo que se puede construir.'
+    'Five years across product management, UX/UI and front-end. I take products with many roles and edge cases from research to a working interface in React and TypeScript. Writing code keeps my designs honest about what can be built.',
+    'Cinco años entre gestión de producto, UX/UI y front-end. Llevo productos con muchos roles y casos límite de la investigación a una interfaz funcionando en React y TypeScript. Escribir código mantiene mis diseños honestos sobre lo que se puede construir.'
   )}</p>
-<p class="hero-ct"><a class="btn" href="#work">${t('Explore my work', 'Explorar mi trabajo')}</a>${cvLink(ctx, t('Download résumé', 'Descargar CV'), 'btn btn-o')}<a class="tl" href="#contact">${t('Get in touch', 'Contactarme')}${icon('arrow')}</a></p></div>
+<p class="hero-ct"><a class="btn btn-go" href="#work">${t('Explore my work', 'Explorar mi trabajo')}${icon('arrow')}</a>${cvLink(ctx, t('Download résumé', 'Descargar CV'), 'btn btn-o')}<a class="tl" href="#contact">${t('Get in touch', 'Contactarme')}${icon('arrow')}</a></p>
+<p class="hero-sk"><span class="hero-sk-l">${t('Daily tools', 'Herramientas')}</span> <span>Figma</span> <span>React</span> <span>Next.js</span> <span>TypeScript</span> <span>Tailwind CSS</span> <span>Supabase</span></p></div>
 </div>
 <ol class="pfs" aria-label="${t('Proof for each claim', 'Prueba de cada afirmación')}">${proofs.map(([x, n, u, bg, dev, cls = ''], i) => `<li id="proof-${i + 1}" class="pf"><a href="${u}"><span class="pf-th ${cls}" aria-hidden="true" style="background:${bg}">${dev}</span><span class="pf-tx"><span class="pf-n" aria-hidden="true">${i + 1}</span><span class="pf-c">${x}</span><span class="pf-l">${n}${icon('arrow')}</span></span></a></li>`).join('')}</ol>
 <dl class="facts">${facts.map(([k, v, s]) => `<div><dt>${k}</dt><dd><b>${v}</b><span>${s}</span></dd></div>`).join('')}</dl>
@@ -55,11 +57,11 @@ function work(ctx) {
     return `<li class="ft-p${i === 0 ? ' ft-first' : i % 2 ? '' : ' ft-rev'}"><article>
 <div class="ft-md"><a class="ft-cv" href="${url}" tabindex="-1" aria-hidden="true">${cover(ctx, p.slug, { alt: name, scale: i === 0 ? 1 : 0.66, play: true })}</a>${coverControls(ctx, p.slug)}</div>
 <div class="ft-bd">
-<p class="ft-ty">${pick(ctx, p.type)}</p>
+<p class="ft-ty"><span class="ft-ix" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${pick(ctx, p.type)}</p>
 <h3><a href="${url}">${name}</a></h3>
 <p class="ft-cl">${pick(ctx, p.claim)}</p>
 <p class="ft-tx">${pick(ctx, p.text)}</p>
-${dl(p.facts.map(([k, v]) => [pick(ctx, k), pick(ctx, v)]), 'ft-fa')}
+${dl(p.facts.map(([k, v]) => [pick(ctx, k), pick(ctx, v)]).concat([[t('Stack', 'Tecnologías'), `<ul class="chips">${p.stack.map((s) => `<li>${s}</li>`).join('')}</ul>`]]), 'ft-fa')}
 <a class="tl tl-b" href="${url}">${t(`Read the ${name} case`, `Leer el caso ${name}`)}${icon('arrow')}</a>
 </div></article></li>`;
   });
@@ -164,53 +166,73 @@ function skills(ctx) {
   const { t } = ctx;
   const c = (slug, hash = '') => ctx.caseUrl(slug, hash);
   const an = (en, es) => `#${t(en, es)}`;
+  const cv = `${ctx.root}${SITE.cv[ctx.lang].file}`;
+  // Seis capacidades. Cada método o herramienta enlaza al lugar del portfolio donde se puede comprobar.
   const groups = [
-    [t('Product & UX', 'Producto y UX'), [
-      [t('UX research', 'Investigación UX'), 'Turno', c('turno', an('research', 'investigacion'))],
+    [t('UX Research', 'Investigación UX'), t('Interviews, the tools people already use and heuristic reviews, turned into ranked questions and decisions.', 'Entrevistas, las herramientas que la gente ya usa y evaluaciones heurísticas, convertidas en preguntas priorizadas y decisiones.'), [
+      [t('User research', 'Investigación con usuarios'), 'Turno', c('turno', an('research', 'investigacion'))],
+      [t('Discovery with stakeholders', 'Descubrimiento con stakeholders'), 'MODO YA', c('modo-ya', '#research')],
       [t('User journeys', 'Recorridos de usuario'), 'MODO YA', c('modo-ya', '#flows')],
+      [t('Heuristic evaluation', 'Evaluación heurística'), 'Turno', c('turno', an('validation', 'validacion'))]
+    ]],
+    [t('Product Design', 'Diseño de producto'), t('Roles, rules and flows defined before the screens, so the product holds up in its edge cases.', 'Roles, reglas y flujos definidos antes que las pantallas, para que el producto resista sus casos límite.'), [
+      [t('Product strategy', 'Estrategia de producto'), 'MODO YA', c('modo-ya', '#exploration')],
       [t('Information architecture', 'Arquitectura de información'), 'UcoBot', c('ucobot', '#flows')],
       [t('User flows', 'Flujos de usuario'), 'Padel Hub', c('padel-hub', '#flows')],
-      [t('Interaction design', 'Diseño de interacción'), 'Ruta del Vino', c('ruta-del-vino', an('decisions', 'decisiones'))],
-      [t('Product strategy', 'Estrategia de producto'), 'MODO YA', c('modo-ya', '#exploration')],
-      [t('Usability', 'Usabilidad'), 'Turno', c('turno', an('validation', 'validacion'))]
+      [t('Roles and permissions', 'Roles y permisos'), 'BYD', c('byd-quality-portal', '#flows')],
+      [t('Interaction design', 'Diseño de interacción'), 'Ruta del Vino', c('ruta-del-vino', an('decisions', 'decisiones'))]
     ]],
-    [t('UI & design systems', 'UI y sistemas de diseño'), [
-      ['Figma', 'UcoBot', c('ucobot')],
+    [t('UX/UI Design', 'Diseño UX/UI'), t('Clear, accessible interfaces for desktop and mobile, with words that guide each decision.', 'Interfaces claras y accesibles para escritorio y celular, con textos que guían cada decisión.'), [
+      [t('Interface design in Figma', 'Diseño de interfaces en Figma'), 'UcoBot', c('ucobot')],
       [t('Prototyping', 'Prototipado'), 'Alcancía', c('alcancia', an('final-ui', 'ui'))],
+      [t('Responsive design', 'Diseño responsive'), 'BYD', c('byd-quality-portal', '#solution')],
+      ['UX writing', 'Alcancía', c('alcancia')],
+      [t('Accessibility', 'Accesibilidad'), 'Turno', c('turno')]
+    ]],
+    [t('Design Systems', 'Sistemas de diseño'), t('Tokens and components shared by design and code, documented and checked for contrast.', 'Tokens y componentes compartidos entre diseño y código, documentados y revisados en contraste.'), [
       [t('Design systems', 'Sistemas de diseño'), 'Padel Hub', c('padel-hub', '#design-system')],
       [t('Component libraries', 'Librerías de componentes'), 'BYD', c('byd-quality-portal', '#design-system')],
-      [t('Responsive design', 'Diseño responsive'), 'BYD', c('byd-quality-portal', '#solution')],
-      [t('Accessibility', 'Accesibilidad'), t('Contrast audits', 'Auditorías de contraste'), c('ucobot', '#design-system')]
+      [t('Shared packages for two apps', 'Paquetes compartidos por dos apps'), 'MODO YA', c('modo-ya', '#implementation')],
+      [t('Contrast audits', 'Auditorías de contraste'), 'UcoBot', c('ucobot', '#design-system')]
     ]],
-    [t('Development', 'Desarrollo'), [
+    [t('Front-end Development', 'Desarrollo front-end'), t('Interfaces built in code, connected to real data and access rules.', 'Interfaces construidas en código, conectadas a datos y reglas de acceso reales.'), [
       ['React, TypeScript', 'BYD', c('byd-quality-portal', '#implementation')],
-      ['Tailwind CSS', 'Padel Hub', c('padel-hub', '#implementation')],
+      ['Tailwind CSS, Vite', 'Padel Hub', c('padel-hub', '#implementation')],
       ['Next.js', 'Estudio AGV', '#archive'],
-      ['JavaScript', t('Prototypes', 'Prototipos'), `${ctx.root}casos/prototipos/turno.html?lang=${ctx.lang}`],
-      ['HTML, CSS', 'Estudio AGV', '#archive'],
-      ['Supabase', 'MODO YA', c('modo-ya', '#implementation')],
-      [t('REST APIs', 'APIs REST'), t('Résumé', 'CV'), `${ctx.root}${SITE.cv[ctx.lang].file}`]
+      ['Flutter, Supabase', 'MODO YA', c('modo-ya', '#implementation')],
+      ['HTML, CSS, JavaScript', t('Prototypes', 'Prototipos'), `${ctx.root}casos/prototipos/turno.html?lang=${ctx.lang}`],
+      [t('REST APIs', 'APIs REST'), t('Résumé', 'CV'), cv]
     ]],
-    [t('Collaboration & delivery', 'Colaboración y entrega'), [
-      ['Agile, Scrum, Kanban', t('Résumé', 'CV'), `${ctx.root}${SITE.cv[ctx.lang].file}`],
+    [t('Product Management', 'Gestión de producto'), t('Requirements, priorities and delivery agreed with clients and development teams.', 'Requerimientos, prioridades y entregas acordados con clientes y equipos de desarrollo.'), [
+      [t('Roadmaps and backlog', 'Roadmaps y backlog'), t('Career', 'Trayectoria'), '#career'],
+      ['Agile, Scrum, Kanban', t('Résumé', 'CV'), cv],
       [t('Stakeholder management', 'Gestión de stakeholders'), 'MODO YA', c('modo-ya', '#research')],
-      [t('Product management', 'Gestión de producto'), t('Career', 'Trayectoria'), '#career'],
       [t('Design handoff', 'Handoff de diseño'), 'Padel Hub', c('padel-hub', '#implementation')],
       [t('Adoption and guides', 'Adopción y guías'), 'BYD', c('byd-quality-portal', '#implementation')]
     ]]
   ];
   return `<section class="sec" id="skills" aria-labelledby="sk-h"><div class="wrap">
-<header class="sh"><p class="sh-l">${t('Skills', 'Habilidades')}</p><h2 id="sk-h">${t('Each skill, with a place to check it.', 'Cada habilidad, con un lugar donde comprobarla.')}</h2></header>
-<div class="sks">${groups.map(([h, list]) => `<details class="sk" open><summary><h3>${h}</h3>${icon('plus')}</summary><ul>${list.map(([n, l, u]) => `<li><span>${n}</span><a href="${u}"><span class="vh">${n}: </span>${l}</a></li>`).join('')}</ul></details>`).join('')}</div>
+<header class="sh"><p class="sh-l">${t('Services & skills', 'Servicios y habilidades')}</p><div><h2 id="sk-h">${t('Six ways I help a product team.', 'Seis formas de sumar a un equipo de producto.')}</h2><p class="sh-p">${t('Each one with the methods and tools behind it, and a place in my work where you can check it.', 'Cada una con los métodos y herramientas que la sostienen, y un lugar de mi trabajo donde comprobarla.')}</p></div></header>
+<div class="sks">${groups.map(([h, d, list], i) => `<details class="sk" open><summary><span class="sk-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3>${icon('plus')}</summary><p class="sk-d">${d}</p><ul>${list.map(([n, l, u]) => `<li><span>${n}</span><a href="${u}"><span class="vh">${n}: </span>${l}</a></li>`).join('')}</ul></details>`).join('')}</div>
 </div></section>`;
 }
 
 function about(ctx) {
   const { t } = ctx;
   const cert = (c) => `${ctx.root}${encodeURI(c)}`;
+  const mix = [
+    t('Product thinking', 'Pensamiento de producto'),
+    t('Human-centered design', 'Diseño centrado en las personas'),
+    t('UX research', 'Investigación UX'),
+    t('Interface design', 'Diseño de interfaces'),
+    'UX writing',
+    t('Design systems', 'Sistemas de diseño'),
+    t('Front-end development', 'Desarrollo front-end'),
+    t('Problem solving', 'Resolución de problemas')
+  ];
   return `<section class="sec sec-tint" id="about" aria-labelledby="ab-h"><div class="wrap">
 <header class="sh"><p class="sh-l">${t('About', 'Sobre mí')}</p><h2 id="ab-h">${t('I came to design through product.', 'Llegué al diseño desde producto.')}</h2></header>
-<div class="ab">${dl([[t('Languages', 'Idiomas'), t('Spanish (native), English (intermediate)', 'Español (nativo), inglés (intermedio)')], [t('Location', 'Ubicación'), t('Mendoza, Argentina (UTC−3)', 'Mendoza, Argentina (UTC−3)')], [t('Looking for', 'Busco'), t('Senior UX/UI, Product Designer or Design Engineer roles', 'Roles Senior UX/UI, Product Designer o Design Engineer')]], 'ab-dl')}<div class="ab-tx">
+<div class="ab"><div class="ab-tx">
 <p class="lede">${t(
     'I started in 2022 as a freelance product manager: gathering requirements, ordering priorities and keeping clients and developers talking about the same thing. In 2023 I moved into UX/UI and front-end, to decide not only what gets built but how it works.',
     'Empecé en 2022 como product manager freelance: relevar requerimientos, ordenar prioridades y lograr que clientes y desarrolladores hablaran de lo mismo. En 2023 pasé a UX/UI y front-end, para decidir no sólo qué se construye sino cómo funciona.'
@@ -223,14 +245,15 @@ function about(ctx) {
     'I like products that have to work every day for people who didn’t choose them: a quality team, whoever runs a club, a rider between two deliveries. I enjoy sitting with the different areas involved, agreeing on the rules and then seeing the interface hold up.',
     'Me gustan los productos que tienen que funcionar todos los días para personas que no los eligieron: un equipo de calidad, quien gestiona un club, un rider entre dos envíos. Disfruto sentarme con las distintas áreas, acordar las reglas y después ver que la interfaz se sostiene.'
   )}</p>
-<p>${t(
-    'I work from Mendoza, Argentina, and I’m looking for a product team, remote and international, where design takes part in deciding what to build.',
-    'Trabajo desde Mendoza, Argentina, y busco un equipo de producto, remoto e internacional, donde diseño participe en decidir qué construir.'
-  )}</p>
 </div>
-<div class="ab-cv" id="career"><h3>${t('Experience', 'Experiencia')}</h3><ol class="tm">${EXPERIENCE.map((e) => `<li><p class="tm-w">${pick(ctx, e.when)}</p><h4>${pick(ctx, e.role)}</h4><p class="tm-p">${pick(ctx, e.where)}</p><p>${pick(ctx, e.text)}</p></li>`).join('')}</ol>
-<h3>${t('Education', 'Formación')}</h3><ul class="ed">${EDUCATION.map((e) => `<li><span class="ed-t">${pick(ctx, e.title)}</span><span class="ed-w">${e.where}</span><span class="ed-d">${pick(ctx, e.when)}</span>${e.cert ? `<a href="${cert(e.cert)}" target="_blank" rel="noopener">${t('Certificate', 'Certificado')}<span class="vh">: ${pick(ctx, e.title)} (${t('PDF, opens in a new tab', 'PDF, se abre en otra pestaña')})</span></a>` : ''}</li>`).join('')}</ul>
-<p class="ab-dw">${cvLink(ctx, t('Download résumé', 'Descargar CV'), 'btn btn-o')}</p></div></div>
+<div class="ab-mx"><h3>${t('What I bring together', 'Lo que combino')}</h3><ol class="mx">${mix.map((m) => `<li>${m}</li>`).join('')}</ol></div>
+${dl([[t('Based in', 'Ubicación'), t('Mendoza, Argentina (UTC−3)', 'Mendoza, Argentina (UTC−3)')], [t('Languages', 'Idiomas'), t('Spanish (native), English (intermediate)', 'Español (nativo), inglés (intermedio)')], [t('Looking for', 'Busco'), t('UX/UI Designer, Product Designer or Front-end Developer roles in a remote, international product team', 'Roles de Diseñadora UX/UI, de Producto o Desarrolladora Front-end en un equipo de producto remoto e internacional')]], 'ab-dl')}
+</div>
+<div class="cr" id="career">
+<div class="cr-x"><h3>${t('Experience', 'Experiencia')}</h3><ol class="tm">${EXPERIENCE.map((e) => `<li><p class="tm-w">${pick(ctx, e.when)}</p><div><h4>${pick(ctx, e.role)}</h4><p class="tm-p">${pick(ctx, e.where)}</p><p class="tm-t">${pick(ctx, e.text)}</p></div></li>`).join('')}</ol></div>
+<div class="cr-e"><h3>${t('Education and certifications', 'Formación y certificaciones')}</h3><ul class="ed">${EDUCATION.map((e) => `<li><span class="ed-t">${pick(ctx, e.title)}</span><span class="ed-w">${e.where}</span><span class="ed-d">${pick(ctx, e.when)}</span>${e.cert ? `<a href="${cert(e.cert)}" target="_blank" rel="noopener">${t('Certificate', 'Certificado')}${icon('up')}<span class="vh">: ${pick(ctx, e.title)} (${t('PDF, opens in a new tab', 'PDF, se abre en otra pestaña')})</span></a>` : ''}</li>`).join('')}</ul>
+<p class="ab-dw">${cvLink(ctx, t('Download résumé', 'Descargar CV'), 'btn btn-o')}</p></div>
+</div>
 </div></section>`;
 }
 
@@ -248,10 +271,10 @@ function contact(ctx) {
 
 export function homePage(ctx, versions) {
   const { t } = ctx;
-  const title = t('Lucía Miranda | Senior UX/UI & Product Designer', 'Lucía Miranda | Diseñadora Senior UX/UI y de Producto');
+  const title = t('Lucía Miranda | UX/UI, Product Designer & Front-end Developer', 'Lucía Miranda | Diseñadora UX/UI, de Producto y Front-end');
   const description = t(
-    'Senior UX/UI & Product Designer in Argentina. SaaS, marketplaces and enterprise platforms, designed end to end with front-end knowledge. Open to international roles.',
-    'Diseñadora Senior UX/UI y de Producto en Argentina. SaaS, marketplaces y plataformas empresariales de punta a punta, con base front-end. Abierta a roles internacionales.'
+    'UX/UI Designer, Product Designer and Front-end Developer in Argentina. SaaS, marketplaces and enterprise platforms, from research to React. Open to remote roles.',
+    'Diseñadora UX/UI, de Producto y Desarrolladora Front-end en Argentina. SaaS, marketplaces y plataformas, de la investigación a React. Abierta a roles remotos.'
   );
   return page(ctx, {
     title,

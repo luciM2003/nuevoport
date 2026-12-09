@@ -27,6 +27,40 @@ $('summary', d).tabIndex = small.matches ? 0 : -1;
 fold();
 small.addEventListener('change', fold);
 }
+const head = $('.hd');
+if (head) {
+let busy = false;
+const mark = () => { busy = false; head.classList.toggle('is-sc', scrollY > 8); };
+addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(mark); } }, { passive: true });
+mark();
+}
+const navLinks = $$('.hd-n a[href*="#"]');
+const watched = navLinks.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+if (watched.length && 'IntersectionObserver' in window) {
+const seen = new Set();
+const paintNav = () => {
+const on = watched.filter((s) => seen.has(s)).pop();
+navLinks.forEach((a) => a.classList.toggle('on', !!on && a.hash === '#' + on.id));
+};
+const io = new IntersectionObserver((list) => {
+list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+paintNav();
+}, { rootMargin: '-35% 0px -55% 0px' });
+watched.forEach((s) => io.observe(s));
+}
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+const blocks = $$('.sh, .pfs, .facts, .ft-p, .cps, .ars, .stg, .brs, .sd, .sks, .ab, .cr, .ctc-g, .ex, .cs-g, .nx');
+const io = new IntersectionObserver((list) => list.forEach((e) => {
+if (!e.isIntersecting) return;
+e.target.classList.add('in');
+io.unobserve(e.target);
+}), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+blocks.forEach((b) => {
+if (b.getBoundingClientRect().top < innerHeight * 0.9) return;
+b.classList.add('rv');
+io.observe(b);
+});
+}
 let motion = null;
 try { motion = localStorage.getItem('lm-motion'); } catch (e) { /* sin almacenamiento */ }
 if (!motion) motion = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) ? 'off' : 'on';

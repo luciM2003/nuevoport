@@ -60,8 +60,8 @@ for (const lang of LANGS) {
   const ctx = makeCtx(lang, '');
   const { t } = ctx;
   await shot(
-    `<div class="og"><div style="position:absolute;right:0;top:0;width:430px;height:630px;overflow:hidden">${picture(ctx, 'portrait', { alt: '', sizes: '960px', eager: true }).replace('<img', '<img style="width:100%;height:100%;object-fit:cover;object-position:50% 18%"').replace('<picture', '<picture style="display:block;height:100%"')}</div>
-    <div class="tx" style="width:650px"><h1 style="font-size:${lang === 'es' ? 76 : 88}px">${t('Senior UX/UI &<br/>Product Designer', 'Diseñadora Senior<br/>UX/UI y de Producto')}</h1><p style="font-size:33px;margin-top:30px;max-width:600px">${t('Intuitive, scalable digital experiences that connect user needs, business goals and technology.', 'Experiencias digitales intuitivas y escalables que conectan usuarios, negocio y tecnología.')}</p><p class="by">Lucía Miranda<span>${t('Mendoza, Argentina. Open to international roles', 'Mendoza, Argentina. Abierta a roles internacionales')}</span></p></div></div>`,
+    `<div class="og"><div style="position:absolute;right:0;top:0;width:430px;height:630px;overflow:hidden">${picture(ctx, 'portrait', { alt: '', sizes: '960px', eager: true }).replace('<img', '<img style="width:100%;height:100%;object-fit:cover;object-position:50% 24%"').replace('<picture', '<picture style="display:block;height:100%"')}</div>
+    <div class="tx" style="width:650px"><h1 style="font-size:${lang === 'es' ? 64 : 76}px">${t('UX/UI Designer<br/>Product Designer<br/>Front-end Developer', 'Diseñadora UX/UI<br/>de Producto y<br/>Front-end')}</h1><p style="font-size:33px;margin-top:30px;max-width:600px">${t('Intuitive, scalable digital experiences that connect user needs, business goals and technology.', 'Experiencias digitales intuitivas y escalables que conectan usuarios, negocio y tecnología.')}</p><p class="by">Lucía Miranda<span>${t('Mendoza, Argentina. Open to international roles', 'Mendoza, Argentina. Abierta a roles internacionales')}</span></p></div></div>`,
     `home-${lang}`
   );
   for (const c of CASES) {
@@ -69,7 +69,7 @@ for (const lang of LANGS) {
     const ink = light(bg) ? '#0d0e10' : '#ffffff';
     const name = c.name[lang];
     await shot(
-      `<div class="og" style="background:${bg};color:${ink}"><div class="tx" style="width:470px"><p class="by" style="margin:0">${c.kind === 'concept' ? t('Concept project', 'Proyecto conceptual') : t('Case study', 'Caso de estudio')}</p><h1 style="font-size:${name.length > 12 ? 68 : 90}px;margin-top:14px">${name}</h1><p style="font-size:29px;margin-top:22px">${c.type[lang]}</p><p class="by">Lucía Miranda<span>${t('Senior UX/UI & Product Designer', 'Diseñadora Senior UX/UI y de Producto')}</span></p></div><div style="position:absolute;left:${c.kind === "concept" ? 556 : 505}px;top:${c.kind === "concept" ? 40 : 20}px;width:${c.kind === "concept" ? 660 : 1080}px">${cover(ctx, c.slug, { alt: '', eager: true, vt: false, scale: 1 }).replace('style="', 'style="aspect-ratio:1.2;')}</div></div>`,
+      `<div class="og" style="background:${bg};color:${ink}"><div class="tx" style="width:470px"><p class="by" style="margin:0">${c.kind === 'concept' ? t('Concept project', 'Proyecto conceptual') : t('Case study', 'Caso de estudio')}</p><h1 style="font-size:${name.length > 12 ? 68 : 90}px;margin-top:14px">${name}</h1><p style="font-size:29px;margin-top:22px">${c.type[lang]}</p><p class="by">Lucía Miranda<span>${t('UX/UI, Product Design & Front-end', 'Diseño UX/UI, de Producto y Front-end')}</span></p></div><div style="position:absolute;left:${c.kind === "concept" ? 556 : 505}px;top:${c.kind === "concept" ? 40 : 20}px;width:${c.kind === "concept" ? 660 : 1080}px">${cover(ctx, c.slug, { alt: '', eager: true, vt: false, scale: 1 }).replace('style="', 'style="aspect-ratio:1.2;')}</div></div>`,
       `${c.slug}-${lang}`
     );
   }

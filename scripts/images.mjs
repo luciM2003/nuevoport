@@ -22,7 +22,7 @@ const LEAD = [480, 960, 1440, 1920]; // la primera pieza del archivo se ve a 990
 
 
 const MANIFEST = {
-  portrait: { src: 'images/lucia.jpg', widths: [320, 480, 720, 960] },
+  portrait: { src: 'images/lucia.jpg', widths: [320, 480, 720, 960, 1200] },
 
   // MODO YA: pantallas de las apps reales, con datos de muestra (ver README).
   'modoya-c-home': { src: CAP + 'modoya-c-home.webp', widths: PHONE },
@@ -133,8 +133,8 @@ for (const [name, def] of Object.entries(MANIFEST)) {
   if (!widths.length) widths.push(meta.width);
   for (const w of widths) {
     const r = sharp(buf).resize({ width: w, kernel: 'lanczos3' });
-    await r.clone().avif({ quality: 58, effort: 6, chromaSubsampling: '4:4:4' }).toFile(path.join(OUT, `${name}-${w}.avif`));
-    await r.clone().webp({ quality: 82, effort: 6 }).toFile(path.join(OUT, `${name}-${w}.webp`));
+    await r.clone().avif({ quality: name === "portrait" ? 70 : 58, effort: 6, chromaSubsampling: '4:4:4' }).toFile(path.join(OUT, `${name}-${w}.avif`));
+    await r.clone().webp({ quality: name === "portrait" ? 90 : 82, effort: 6 }).toFile(path.join(OUT, `${name}-${w}.webp`));
   }
   index[name] = { w: meta.width, h: meta.height, widths };
   process.stdout.write('.');

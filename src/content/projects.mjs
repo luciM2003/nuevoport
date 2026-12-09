@@ -1,4 +1,5 @@
 // Proyectos de la página de inicio. Cada dato sale del caso, del producto publicado o del CV.
+// `stack` repite las herramientas que declara cada caso en su ficha (Tools / Herramientas).
 const R = { en: 'Role', es: 'Rol' };
 const S = { en: 'Scope', es: 'Alcance' };
 const T = { en: 'Team', es: 'Equipo' };
@@ -7,6 +8,7 @@ const E = { en: 'Status', es: 'Estado' };
 export const FEATURED = [
   {
     slug: 'modo-ya',
+    stack: ['Flutter', 'Supabase', 'Mercado Pago'],
     name: { en: 'MODO YA', es: 'MODO YA' },
     type: { en: 'Digital marketplace, mobile and web', es: 'Marketplace digital, móvil y web' },
     claim: { en: 'One order, four people who each need something different.', es: 'Un pedido, cuatro personas que necesitan cosas distintas.' },
@@ -23,6 +25,7 @@ export const FEATURED = [
   },
   {
     slug: 'ucobot',
+    stack: ['Figma'],
     name: { en: 'UcoBot', es: 'UcoBot' },
     type: { en: 'B2B SaaS, CRM and automation', es: 'SaaS B2B, CRM y automatización' },
     claim: { en: 'From a chat message to an order, a booking or a follow-up.', es: 'De un mensaje de chat a un pedido, una reserva o un seguimiento.' },
@@ -39,6 +42,7 @@ export const FEATURED = [
   },
   {
     slug: 'byd-quality-portal',
+    stack: ['Figma', 'React', 'TypeScript', 'Supabase', 'Recharts'],
     name: { en: 'BYD Quality Portal', es: 'Portal de Calidad BYD' },
     type: { en: 'Enterprise platform, automotive', es: 'Plataforma empresarial, automotriz' },
     claim: { en: 'Four dashboards and six spreadsheets, replaced by one portal.', es: 'Cuatro tableros y seis planillas, reemplazados por un portal.' },
@@ -55,6 +59,7 @@ export const FEATURED = [
   },
   {
     slug: 'padel-hub',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
     name: { en: 'Padel Hub', es: 'Padel Hub' },
     type: { en: 'Booking platform, sports', es: 'Plataforma de reservas, deporte' },
     claim: { en: 'From messaging the club to a booked court in four steps.', es: 'Del mensaje al club a la cancha reservada en cuatro pasos.' },

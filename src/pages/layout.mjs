@@ -14,6 +14,7 @@ function header(ctx, altUrl, current) {
   const items = [
     ['work', t('Work', 'Proyectos')],
     ['approach', t('Approach', 'Proceso')],
+    ['skills', t('Services', 'Servicios')],
     ['about', t('About', 'Sobre mí')],
     ['contact', t('Contact', 'Contacto')]
   ];
@@ -106,12 +107,12 @@ export const PERSON = (ctx) => ({
   '@type': 'Person',
   '@id': SITE.origin + SITE.base + '#lucia-miranda',
   name: 'Lucía Miranda',
-  jobTitle: ctx.t('Senior UX/UI & Product Designer', 'Diseñadora Senior UX/UI y de Producto'),
+  jobTitle: ctx.t('UX/UI Designer, Product Designer & Front-end Developer', 'Diseñadora UX/UI, de Producto y Desarrolladora Front-end'),
   url: SITE.origin + SITE.base,
   image: ctx.abs('assets/img/portrait-960.webp'),
   email: `mailto:${SITE.email}`,
   sameAs: [SITE.linkedin],
   address: { '@type': 'PostalAddress', addressLocality: 'Mendoza', addressCountry: 'AR' },
   knowsLanguage: ['es', 'en'],
-  knowsAbout: ['UX design', 'UI design', 'Product design', 'Design systems', 'Information architecture', 'Interaction design', 'Accessibility', 'SaaS', 'Front-end development', 'React', 'TypeScript']
+  knowsAbout: ['UX design', 'UI design', 'Product design', 'UX research', 'UX writing', 'Design systems', 'Information architecture', 'Interaction design', 'Accessibility', 'Product management', 'Front-end development', 'React', 'Next.js', 'TypeScript']
 });

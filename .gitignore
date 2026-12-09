@@ -2,3 +2,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Originales enviados por WhatsApp: la versión procesada vive en images/lucia.jpg
+foto lucia/
