@@ -7,8 +7,8 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/lucia-miranda-6569841b9',
   year: 2026,
   cv: {
-    en: { file: 'cv/Lucia-Miranda-CV-EN.pdf', download: 'Lucia-Miranda-UX-UI-Product-Designer-Resume.pdf' },
-    es: { file: 'cv/Lucia-Miranda-CV-ES.pdf', download: 'Lucia-Miranda-Disenadora-UX-UI-Producto-CV.pdf' }
+    en: { file: 'cv/Lucia-Miranda-CV-EN.pdf', download: 'Lucia-Miranda-Front-End-Developer-UX-UI-Resume.pdf' },
+    es: { file: 'cv/Lucia-Miranda-CV-ES.pdf', download: 'Lucia-Miranda-Desarrolladora-Front-End-UX-UI-CV.pdf' }
   }
 };
 

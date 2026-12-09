@@ -108,8 +108,8 @@ ${foot(2)}
 }
 
 const META = {
-  en: { title: 'Lucía Miranda · UX/UI & Product Designer · Résumé', subject: 'Résumé', keywords: ['UX design', 'UI design', 'Product design', 'Design systems', 'Figma', 'React'] },
-  es: { title: 'Lucía Miranda · Diseñadora UX/UI y de Producto · CV', subject: 'Currículum', keywords: ['Diseño UX', 'Diseño UI', 'Diseño de producto', 'Sistemas de diseño', 'Figma', 'React'] }
+  en: { title: 'Lucía Miranda · Front-End Developer · UX/UI · Résumé', subject: 'Résumé', keywords: ['Front-end development', 'React', 'TypeScript', 'Next.js', 'UX/UI design', 'Figma'] },
+  es: { title: 'Lucía Miranda · Desarrolladora Front-End · UX/UI · CV', subject: 'Currículum', keywords: ['Desarrollo front-end', 'React', 'TypeScript', 'Next.js', 'Diseño UX/UI', 'Figma'] }
 };
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
