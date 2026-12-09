@@ -32,7 +32,7 @@ export default {
         [t('My role', 'Mi rol'), t('UX/UI and front-end development', 'UX/UI y desarrollo front-end')],
         [t('Responsibilities', 'Responsabilidades'), t('Booking flows, player and club experiences, tokens, React implementation and QA', 'Flujos de reserva, experiencia del jugador y del club, tokens, implementación en React y QA')],
         [t('Team', 'Equipo'), t('Two people: Lucía Miranda and Álvaro González, who wrote the initial build and the tournaments module', 'Dos personas: Lucía Miranda y Álvaro González, que escribió la base inicial y el módulo de torneos')],
-        [t('Timeline', 'Duración'), t('August – October 2026', 'Agosto – octubre 2026')],
+        [t('Timeline', 'Duración'), t('About 3 months: August – October 2026', 'Aprox. 3 meses: agosto – octubre 2026')],
         [t('Tools', 'Herramientas'), 'React, Vite, Tailwind CSS, Supabase'],
         [t('Status', 'Estado'), t('Working demo with sample data. Payment is simulated and there is no club pilot yet', 'Demo funcional con datos de ejemplo. El pago está simulado y todavía no hay piloto con un club')]
       ],

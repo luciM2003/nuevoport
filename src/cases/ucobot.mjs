@@ -8,10 +8,10 @@ export default {
   name: { en: 'UcoBot', es: 'UcoBot' },
   type: { en: 'B2B SaaS', es: 'SaaS B2B' },
   seo: {
-    title: { en: 'UcoBot: UX for an AI, CRM and POS SaaS platform | Lucía Miranda', es: 'UcoBot: UX de una plataforma SaaS con IA y CRM | Lucía Miranda' },
+    title: { en: 'UcoBot: designing and building an AI, CRM and POS SaaS | Lucía Miranda', es: 'UcoBot: diseño y desarrollo de un SaaS con IA y CRM | Lucía Miranda' },
     description: {
-      en: 'Case study: UX/UI for a B2B SaaS platform that turns WhatsApp and Instagram conversations into orders, bookings and follow-ups, without writing code.',
-      es: 'Caso de estudio: UX/UI de una plataforma SaaS B2B que convierte conversaciones de WhatsApp e Instagram en pedidos, reservas y seguimientos, sin escribir código.'
+      en: 'Case study: product, UX/UI and development of my own B2B SaaS platform, which turns WhatsApp and Instagram conversations into orders, bookings and follow-ups.',
+      es: 'Caso de estudio: producto, UX/UI y desarrollo de mi plataforma SaaS B2B, que convierte conversaciones de WhatsApp e Instagram en pedidos, reservas y seguimientos.'
     }
   },
   build(ctx) {
@@ -29,10 +29,11 @@ export default {
       overview: [
         [t('Industry', 'Industria'), t('SaaS for food, retail and services', 'SaaS para gastronomía, comercio y servicios')],
         [t('Product', 'Producto'), t('AI chatbots, CRM and operations: web panel, Windows and Android apps', 'Chatbots con IA, CRM y operación: panel web y apps para Windows y Android')],
-        [t('My role', 'Mi rol'), t('UX/UI design', 'Diseño UX/UI')],
-        [t('Responsibilities', 'Responsabilidades'), t('Experience for contacts, follow-ups and sales; dashboards and interface patterns', 'Experiencia de contactos, seguimientos y ventas; dashboards y patrones de interfaz')],
-        [t('Team', 'Equipo'), t('A Codea Desarrollos product', 'Producto de Codea Desarrollos')],
-        [t('Tools', 'Herramientas'), 'Figma'],
+        [t('My role', 'Mi rol'), t('Product, UX/UI and development', 'Producto, UX/UI y desarrollo')],
+        [t('Responsibilities', 'Responsabilidades'), t('Product definition, experience for contacts, follow-ups and sales, dashboards, interface patterns and development in Next.js', 'Definición de producto, experiencia de contactos, seguimientos y ventas, dashboards, patrones de interfaz y desarrollo en Next.js')],
+        [t('Team', 'Equipo'), t('My own product, developed within Codea Desarrollos', 'Producto propio, desarrollado dentro de Codea Desarrollos')],
+        [t('Timeline', 'Duración'), t('About 1 month', 'Aprox. 1 mes')],
+        [t('Tools', 'Herramientas'), 'Figma, Next.js'],
         [t('Status', 'Estado'), t('Live. Public site, API documentation and desktop and Android apps (version 1.2.5, October 2026)', 'Publicado. Sitio, documentación de API y apps de escritorio y Android (versión 1.2.5, octubre de 2026)')]
       ],
       links: [
@@ -49,8 +50,8 @@ export default {
           'Muchos negocios venden por WhatsApp e Instagram. Gestionar clientes a mano significa mensajes sin responder, seguimientos olvidados y ventas perdidas.'
         ),
         approach: t(
-          'I designed an experience that centralizes contacts, automates follow-ups and streamlines the sales process, expressing a technical platform in verbs the team already uses: reply, confirm, charge, remind.',
-          'Diseñé una experiencia que centraliza contactos, automatiza seguimientos y ordena el proceso de ventas, y que expresa una plataforma técnica con verbos que el equipo ya usa: responder, confirmar, cobrar, recordar.'
+          'I designed and built a product that centralizes contacts, automates follow-ups and streamlines the sales process, expressing a technical platform in verbs the team already uses: reply, confirm, charge, remind.',
+          'Diseñé y desarrollé un producto que centraliza contactos, automatiza seguimientos y ordena el proceso de ventas, y que expresa una plataforma técnica con verbos que el equipo ya usa: responder, confirmar, cobrar, recordar.'
         ),
         outcome: t(
           'A live product where six modules share one visual language, from AI chat to point of sale, and are configured from a panel without writing code.',
@@ -209,16 +210,16 @@ export default {
         },
         {
           id: 'implementation',
-          label: t('Implementation & collaboration', 'Implementación y colaboración'),
-          title: t('Designing inside a product that other people build.', 'Diseñar dentro de un producto que construyen otras personas.'),
+          label: t('Implementation', 'Implementación'),
+          title: t('Designing what I then build.', 'Diseñar lo que después construyo.'),
           body: `<p class="lede">${t(
-            'UcoBot is developed by Codea Desarrollos. My contribution is the experience and interface; engineering, AI and infrastructure belong to the team.',
-            'UcoBot es un desarrollo de Codea Desarrollos. Mi aporte es la experiencia y la interfaz; la ingeniería, la IA y la infraestructura son del equipo.'
+            'UcoBot is my own product, developed within Codea Desarrollos. I defined it, designed the experience and the interface, and developed it in Next.js.',
+            'UcoBot es un producto propio, desarrollado dentro de Codea Desarrollos. Lo definí, diseñé la experiencia y la interfaz, y lo desarrollé en Next.js.'
           )}</p>
           ${ul([
-            t('The public product runs on Next.js, with the palette implemented as CSS variables', 'El producto público corre en Next.js, con la paleta implementada como variables CSS'),
+            t('Built in Next.js, with the palette implemented as CSS variables', 'Construido en Next.js, con la paleta implementada como variables CSS'),
             t('Desktop and Android apps bring the panel to the register and print without opening a dialog', 'Las apps de escritorio y Android llevan el panel a la caja e imprimen sin abrir un diálogo'),
-            t('Knowing React, CSS and REST APIs lets me discuss states, limits and cost before drawing the screen', 'Conocer React, CSS y APIs REST me permite discutir estados, límites y costos antes de dibujar la pantalla')
+            t('Designing and coding the same product, with React, CSS and REST APIs, means states, limits and cost are settled before the screen is drawn', 'Diseñar y programar el mismo producto, con React, CSS y APIs REST, hace que estados, límites y costos se resuelvan antes de dibujar la pantalla')
           ])}`
         },
         {

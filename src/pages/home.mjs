@@ -32,7 +32,7 @@ function hero(ctx) {
 <div class="hero-g">
 <p class="hero-av"><span class="av-d" aria-hidden="true"></span>${t('Available for new opportunities', 'Disponible para nuevas oportunidades')}<span class="av-s"> · ${t('remote, UTC−3', 'remoto, UTC−3')}</span></p>
 <h1 class="hero-h"><span class="hero-nm">Lucía Miranda<span class="vh">, </span></span><span class="hero-ro">${roles.map((r, i) => `<span style="--i:${i}">${r}${i < roles.length - 1 ? '<span class="vh">, </span>' : ''}</span>`).join('')}</span></h1>
-<figure class="hero-ph">${picture(ctx, 'portrait', { alt: t('Portrait of Lucía Miranda', 'Retrato de Lucía Miranda'), sizes: '(min-width: 1700px) 480px, (min-width: 1101px) 420px, (min-width: 701px) 34vw, 88px', eager: true })}</figure>
+<figure class="hero-ph">${picture(ctx, 'portrait', { alt: t('Portrait of Lucía Miranda', 'Retrato de Lucía Miranda'), sizes: '(min-width: 1700px) 720px, (min-width: 1101px) 680px, 42vw', eager: true, art: { media: '(max-width: 700px)', name: 'portrait-face', sizes: '80px' } })}</figure>
 <div class="hero-tx"><p class="hero-st">${t(
     `I design intuitive, scalable digital experiences that connect ${ref(1, 'user needs')}, ${ref(2, 'business goals')} and ${ref(3, 'technology')}.`,
     `Diseño experiencias digitales intuitivas y escalables que conectan ${ref(1, 'necesidades de usuarios')}, ${ref(2, 'objetivos de negocio')} y ${ref(3, 'tecnología')}.`
@@ -70,7 +70,7 @@ ${dl(p.facts.map(([k, v]) => [pick(ctx, k), pick(ctx, v)]).concat([[t('Stack', '
     const url = ctx.caseUrl(p.slug);
     return `<li class="cp"><article>
 <div class="cp-md"><a class="cp-cv" href="${url}" tabindex="-1" aria-hidden="true">${cover(ctx, p.slug, { alt: name, play: true, tall: true })}</a>${coverControls(ctx, p.slug, { steps: false })}</div>
-<p class="ft-ty"><span class="tag">${t('Concept', 'Concepto')}</span> ${pick(ctx, p.sector)}</p>
+<p class="ft-ty"><span class="tag">${t('Concept', 'Concepto')}</span> ${pick(ctx, p.sector)} · ${pick(ctx, p.time)}</p>
 <h3><a href="${url}">${name}</a></h3>
 <p class="cp-cl">${pick(ctx, p.claim)}</p>
 <p class="cp-sk"><b>${t('Shows:', 'Demuestra:')}</b> ${pick(ctx, p.skills)}</p>
@@ -198,7 +198,7 @@ function skills(ctx) {
     [t('Front-end Development', 'Desarrollo front-end'), t('Interfaces built in code, connected to real data and access rules.', 'Interfaces construidas en código, conectadas a datos y reglas de acceso reales.'), [
       ['React, TypeScript', 'BYD', c('byd-quality-portal', '#implementation')],
       ['Tailwind CSS, Vite', 'Padel Hub', c('padel-hub', '#implementation')],
-      ['Next.js', 'Estudio AGV', '#archive'],
+      ['Next.js', 'UcoBot', c('ucobot', '#implementation')],
       ['Flutter, Supabase', 'MODO YA', c('modo-ya', '#implementation')],
       ['HTML, CSS, JavaScript', t('Prototypes', 'Prototipos'), `${ctx.root}casos/prototipos/turno.html?lang=${ctx.lang}`],
       [t('REST APIs', 'APIs REST'), t('Résumé', 'CV'), cv]

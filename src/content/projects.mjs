@@ -4,6 +4,7 @@ const R = { en: 'Role', es: 'Rol' };
 const S = { en: 'Scope', es: 'Alcance' };
 const T = { en: 'Team', es: 'Equipo' };
 const E = { en: 'Status', es: 'Estado' };
+const D = { en: 'Timeline', es: 'Duración' };
 
 export const FEATURED = [
   {
@@ -19,25 +20,27 @@ export const FEATURED = [
     facts: [
       [R, { en: 'Product, UX/UI and development', es: 'Producto, UX/UI y desarrollo' }],
       [T, { en: 'Two people', es: 'Dos personas' }],
-      [S, { en: '2 apps, 4 roles, launch site', es: '2 apps, 4 roles, sitio de lanzamiento' }],
-      [E, { en: 'Pre-launch', es: 'Prelanzamiento' }]
+      [D, { en: 'About 2 months', es: 'Aprox. 2 meses' }],
+      [E, { en: 'Pre-launch', es: 'Prelanzamiento' }],
+      [S, { en: '2 apps, 4 roles, launch site', es: '2 apps, 4 roles, sitio de lanzamiento' }]
     ]
   },
   {
     slug: 'ucobot',
-    stack: ['Figma'],
+    stack: ['Figma', 'Next.js'],
     name: { en: 'UcoBot', es: 'UcoBot' },
     type: { en: 'B2B SaaS, CRM and automation', es: 'SaaS B2B, CRM y automatización' },
     claim: { en: 'From a chat message to an order, a booking or a follow-up.', es: 'De un mensaje de chat a un pedido, una reserva o un seguimiento.' },
     text: {
-      en: 'An AI and CRM platform for businesses that sell over chat. I designed an experience that centralizes contacts, automates follow-ups and streamlines sales, so a technical platform can be run without writing code.',
-      es: 'Una plataforma de IA y CRM para negocios que venden por chat. Diseñé una experiencia que centraliza contactos, automatiza seguimientos y ordena las ventas, para operar una plataforma técnica sin escribir código.'
+      en: 'My own AI and CRM platform for businesses that sell over chat. I designed and built it to centralize contacts, automate follow-ups and streamline sales, so a technical platform can be run without writing code.',
+      es: 'Mi propia plataforma de IA y CRM para negocios que venden por chat. La diseñé y la desarrollé para centralizar contactos, automatizar seguimientos y ordenar las ventas, así una plataforma técnica se opera sin escribir código.'
     },
     facts: [
-      [R, { en: 'UX/UI design', es: 'Diseño UX/UI' }],
+      [R, { en: 'Product, UX/UI and development', es: 'Producto, UX/UI y desarrollo' }],
       [T, { en: 'Codea Desarrollos', es: 'Codea Desarrollos' }],
-      [S, { en: 'Inbox, bots, automations, bookings, POS', es: 'Bandeja, bots, automatizaciones, reservas, caja' }],
-      [E, { en: 'Live', es: 'Publicado' }]
+      [D, { en: 'About 1 month', es: 'Aprox. 1 mes' }],
+      [E, { en: 'Live', es: 'Publicado' }],
+      [S, { en: 'Inbox, bots, automations, bookings, POS', es: 'Bandeja, bots, automatizaciones, reservas, caja' }]
     ]
   },
   {
@@ -53,8 +56,9 @@ export const FEATURED = [
     facts: [
       [R, { en: 'End-to-end UX/UI and development', es: 'UX/UI y desarrollo de punta a punta' }],
       [{ en: 'Users', es: 'Usuarios' }, { en: 'Six roles', es: 'Seis roles' }],
-      [S, { en: '12 modules, desktop and mobile', es: '12 módulos, escritorio y celular' }],
-      [E, { en: 'In use', es: 'En uso' }]
+      [D, { en: 'About 1 month', es: 'Aprox. 1 mes' }],
+      [E, { en: 'In use', es: 'En uso' }],
+      [S, { en: '12 modules, desktop and mobile', es: '12 módulos, escritorio y celular' }]
     ]
   },
   {
@@ -70,8 +74,9 @@ export const FEATURED = [
     facts: [
       [R, { en: 'UX/UI and front-end', es: 'UX/UI y front-end' }],
       [T, { en: 'Two people', es: 'Dos personas' }],
-      [S, { en: '25 screens, 2 experiences', es: '25 pantallas, 2 experiencias' }],
-      [E, { en: 'Working demo, payment simulated', es: 'Demo funcional, pago simulado' }]
+      [D, { en: 'About 3 months', es: 'Aprox. 3 meses' }],
+      [E, { en: 'Working demo, payment simulated', es: 'Demo funcional, pago simulado' }],
+      [S, { en: '25 screens, 2 experiences', es: '25 pantallas, 2 experiencias' }]
     ]
   }
 ];
@@ -82,6 +87,7 @@ export const CONCEPTS = [
     proto: 'turno',
     name: { en: 'Turno', es: 'Turno' },
     sector: { en: 'Healthcare', es: 'Salud' },
+    time: { en: '4 weeks', es: '4 semanas' },
     claim: { en: 'A medical appointment in three taps, at 25 or at 75.', es: 'Un turno médico en tres toques, a los 25 o a los 75.' },
     skills: { en: 'accessibility, flows, heuristic evaluation', es: 'accesibilidad, flujos, evaluación heurística' }
   },
@@ -90,6 +96,7 @@ export const CONCEPTS = [
     proto: 'ruta-del-vino',
     name: { en: 'Ruta del Vino', es: 'Ruta del Vino' },
     sector: { en: 'Tourism', es: 'Turismo' },
+    time: { en: '3 weeks', es: '3 semanas' },
     claim: { en: 'A winery day planned as one route instead of ten tabs.', es: 'Un día de bodegas como un recorrido y no como diez pestañas.' },
     skills: { en: 'interaction design, itinerary logic, offline use', es: 'diseño de interacción, lógica de itinerario, uso sin conexión' }
   },
@@ -98,6 +105,7 @@ export const CONCEPTS = [
     proto: 'alcancia',
     name: { en: 'Alcancía', es: 'Alcancía' },
     sector: { en: 'Fintech', es: 'Fintech' },
+    time: { en: '4 weeks', es: '4 semanas' },
     claim: { en: 'Personal finance that shows one clear number at a time.', es: 'Finanzas personales que muestran un número claro por vez.' },
     skills: { en: 'behavioral design, data display, UX writing', es: 'diseño de comportamiento, visualización, UX writing' }
   }

@@ -34,15 +34,19 @@ export function makeCtx(lang, pagePath) {
 }
 
 // <picture> con AVIF y WebP. `sizes` es obligatorio: evita bajar una imagen más grande que la necesaria.
-export function picture(ctx, name, { alt = '', sizes, cls = '', eager = false, style = '', data = '' } = {}) {
+// `art` cambia de imagen según una media query (por ejemplo, un recorte de la cara en el celular);
+// el navegador descarga sólo la que corresponde.
+export function picture(ctx, name, { alt = '', sizes, cls = '', eager = false, style = '', data = '', art = null } = {}) {
   const im = IMAGES[name];
   if (!im) throw new Error(`Imagen inexistente: ${name}`);
   if (!sizes) throw new Error(`Falta sizes en ${name}`);
+  if (art && !IMAGES[art.name]) throw new Error(`Imagen inexistente: ${art.name}`);
   const p = `${ctx.root}assets/img/${name}`;
-  const set = (ext) => im.widths.map((w) => `${p}-${w}.${ext} ${w}w`).join(', ');
+  const set = (ext, n = name) => IMAGES[n].widths.map((w) => `${ctx.root}assets/img/${n}-${w}.${ext} ${w}w`).join(', ');
   const mid = im.widths[Math.min(1, im.widths.length - 1)];
   const load = eager ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
-  return `<picture${cls ? ` class="${cls}"` : ''}${data}${style ? ` style="${style}"` : ''}><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"/><img src="${p}-${mid}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(alt)}" ${load}/></picture>`;
+  const alt2 = art ? ['avif', 'webp'].map((ext) => `<source media="${art.media}" type="image/${ext}" srcset="${set(ext, art.name)}" sizes="${art.sizes}"/>`).join('') : '';
+  return `<picture${cls ? ` class="${cls}"` : ''}${data}${style ? ` style="${style}"` : ''}>${alt2}<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"/><img src="${p}-${mid}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(alt)}" ${load}/></picture>`;
 }
 
 export const largest = (ctx, name) => `${ctx.root}assets/img/${name}-${IMAGES[name].widths.at(-1)}.webp`;

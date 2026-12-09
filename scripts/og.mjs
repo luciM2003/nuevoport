@@ -60,8 +60,8 @@ for (const lang of LANGS) {
   const ctx = makeCtx(lang, '');
   const { t } = ctx;
   await shot(
-    `<div class="og"><div style="position:absolute;right:0;top:0;width:430px;height:630px;overflow:hidden">${picture(ctx, 'portrait', { alt: '', sizes: '960px', eager: true }).replace('<img', '<img style="width:100%;height:100%;object-fit:cover;object-position:50% 24%"').replace('<picture', '<picture style="display:block;height:100%"')}</div>
-    <div class="tx" style="width:650px"><h1 style="font-size:${lang === 'es' ? 64 : 76}px">${t('UX/UI Designer<br/>Product Designer<br/>Front-end Developer', 'Diseñadora UX/UI<br/>de Producto y<br/>Front-end')}</h1><p style="font-size:33px;margin-top:30px;max-width:600px">${t('Intuitive, scalable digital experiences that connect user needs, business goals and technology.', 'Experiencias digitales intuitivas y escalables que conectan usuarios, negocio y tecnología.')}</p><p class="by">Lucía Miranda<span>${t('Mendoza, Argentina. Open to international roles', 'Mendoza, Argentina. Abierta a roles internacionales')}</span></p></div></div>`,
+    `<div class="og"><div style="position:absolute;right:0;top:0;width:430px;height:630px;overflow:hidden">${picture(ctx, 'portrait', { alt: '', sizes: '960px', eager: true }).replace('<img', '<img style="width:100%;height:100%;object-fit:cover;object-position:56% 18%"').replace('<picture', '<picture style="display:block;height:100%"')}</div>
+    <div class="tx" style="width:650px"><h1 style="font-size:${lang === 'es' ? 64 : 66}px">${t('UX/UI Designer<br/>Product Designer<br/>Front-end Developer', 'Diseñadora UX/UI<br/>de Producto y<br/>Front-end')}</h1><p style="font-size:33px;margin-top:30px;max-width:600px">${t('Intuitive, scalable digital experiences that connect user needs, business goals and technology.', 'Experiencias digitales intuitivas y escalables que conectan usuarios, negocio y tecnología.')}</p><p class="by">Lucía Miranda<span>${t('Mendoza, Argentina. Open to international roles', 'Mendoza, Argentina. Abierta a roles internacionales')}</span></p></div></div>`,
     `home-${lang}`
   );
   for (const c of CASES) {

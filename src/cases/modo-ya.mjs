@@ -32,7 +32,7 @@ export default {
         [t('My role', 'Mi rol'), t('Product, UX/UI and development', 'Producto, UX/UI y desarrollo')],
         [t('Responsibilities', 'Responsabilidades'), t('Requirements, roles and permissions, flows, UI and design system, launch site, pre-launch review', 'Requerimientos, roles y permisos, flujos, UI y sistema de diseño, sitio de lanzamiento, revisión previa')],
         [t('Team', 'Equipo'), t('Two people: Lucía Miranda and Álvaro González, at Codea Desarrollos, for a client in Malargüe', 'Dos personas: Lucía Miranda y Álvaro González, en Codea Desarrollos, para una clienta de Malargüe')],
-        [t('Timeline', 'Duración'), t('September – October 2026', 'Septiembre – octubre 2026')],
+        [t('Timeline', 'Duración'), t('About 2 months: September – October 2026', 'Aprox. 2 meses: septiembre – octubre 2026')],
         [t('Tools', 'Herramientas'), 'Flutter, Supabase, Mercado Pago'],
         [t('Status', 'Estado'), t('Pre-launch. Builds run on Android and Windows; restaurants and riders can pre-register', 'Prelanzamiento. Las apps corren en Android y Windows; locales y riders pueden preinscribirse')]
       ],

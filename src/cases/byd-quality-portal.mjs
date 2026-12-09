@@ -32,7 +32,7 @@ export default {
         [t('My role', 'Mi rol'), t('End-to-end UX/UI design and development', 'Diseño UX/UI y desarrollo de punta a punta')],
         [t('Responsibilities', 'Responsabilidades'), t('Audit of sources, roles and permissions, information architecture, dashboards, front-end, adoption guide', 'Relevamiento de fuentes, roles y permisos, arquitectura de información, dashboards, front-end, guía de adopción')],
         [t('Stakeholders', 'Stakeholders'), t('The Quality team of an official BYD dealership in Mendoza, Argentina', 'El equipo de Calidad de un concesionario oficial BYD en Mendoza, Argentina')],
-        [t('Timeline', 'Duración'), t('Since September 2026', 'Desde septiembre de 2026')],
+        [t('Timeline', 'Duración'), t('About 1 month, starting in September 2026', 'Aprox. 1 mes, a partir de septiembre de 2026')],
         [t('Tools', 'Herramientas'), 'Figma, React, TypeScript, Supabase, Recharts'],
         [t('Status', 'Estado'), t('In use. A public demo runs on sample data', 'En uso. Hay una demo pública con datos de ejemplo')]
       ],
