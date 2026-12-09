@@ -18,7 +18,7 @@ function hero(ctx) {
   };
   const proofs = [
     [t('Four roles in every order: customer, restaurant, rider and admin.', 'Cuatro roles en cada pedido: cliente, local, rider y administración.'), 'MODO YA', ctx.caseUrl('modo-ya'), 'linear-gradient(150deg,#ffe07a,#f5c518 60%,#e0a800)', phone(ctx, 'modoya-c-way', { sizes: '150px', eager: true })],
-    [t('Four dashboards and six spreadsheets became one portal.', 'Cuatro tableros y seis planillas pasaron a ser un portal.'), t('BYD Quality Portal', 'Portal de Calidad BYD'), ctx.caseUrl('byd-quality-portal'), 'linear-gradient(150deg,#6db3ee,#2a72bb 55%,#174b83)', laptop(ctx, 'byd-overview', { sizes: '260px', eager: true }), 'pf-w'],
+    [t('Four dashboards and six spreadsheets became one portal.', 'Cuatro tableros y seis planillas pasaron a ser un portal.'), t('Quality Portal', 'Portal de Calidad'), ctx.caseUrl('quality-portal'), 'linear-gradient(150deg,#6db3ee,#2a72bb 55%,#174b83)', laptop(ctx, 'calidad-overview', { sizes: '260px', eager: true }), 'pf-w'],
     [t('25 screens taken from design to React, in a team of two.', '25 pantallas llevadas del diseño a React, en un equipo de dos.'), 'Padel Hub', ctx.caseUrl('padel-hub'), 'linear-gradient(150deg,#e6ff7a,#d0f53f 55%,#a9d40f)', phone(ctx, 'padel-m-slots', { sizes: '150px', eager: true })]
   ];
   const facts = [
@@ -113,7 +113,7 @@ function approach(ctx) {
       n: '02', h: t('Define', 'Definir'),
       p: t('I reduce findings to one problem, the roles involved and the rules that can’t break. What each person must not see counts as much as what they see.', 'Reduzco los hallazgos a un problema, los roles y las reglas que no se pueden romper. Lo que alguien no debe ver cuenta tanto como lo que ve.'),
       a: `<table class="ar ar-m"><caption class="vh">${t('Access per role', 'Acceso por rol')}</caption><thead><tr><td></td><th scope="col">${t('See', 'Ver')}</th><th scope="col">${t('Edit', 'Editar')}</th></tr></thead><tbody><tr><th scope="row">${t('Quality', 'Calidad')}</th><td>${t('All', 'Todo')}</td><td>${t('Operations', 'Operativo')}</td></tr><tr><th scope="row">${t('Salesperson', 'Vendedor')}</th><td>${t('Own', 'Lo suyo')}</td><td>${t('Own', 'Lo suyo')}</td></tr><tr><th scope="row">${t('Management', 'Gerencia')}</th><td>${t('All', 'Todo')}</td><td>${t('None', 'Nada')}</td></tr></tbody></table>`,
-      l: [t('BYD, roles and permissions', 'BYD, roles y permisos'), ctx.caseUrl('byd-quality-portal', '#flows')]
+      l: [t('Quality Portal, roles and permissions', 'Portal de Calidad, roles y permisos'), ctx.caseUrl('quality-portal', '#flows')]
     },
     {
       n: '03', h: t('Design', 'Diseñar'),
@@ -152,7 +152,7 @@ function bridge(ctx) {
     [t('Feasible interfaces', 'Interfaces viables'), t('Two apps instead of one, because background location would most likely have been rejected by the stores.', 'Dos apps en lugar de una, porque las tiendas probablemente habrían rechazado la ubicación en segundo plano.'), 'MODO YA', ctx.caseUrl('modo-ya', '#exploration')],
     [t('Component architecture', 'Arquitectura de componentes'), t('One design system in shared packages, used by two apps.', 'Un sistema de diseño en paquetes compartidos, usado por dos apps.'), 'MODO YA', ctx.caseUrl('modo-ya', '#implementation')],
     [t('APIs and limits', 'APIs y límites'), t('Platform rules read as interface states, such as a 24-hour reply window.', 'Reglas de la plataforma leídas como estados de interfaz, como una ventana de respuesta de 24 horas.'), 'UcoBot', ctx.caseUrl('ucobot', '#research')],
-    [t('Data and permissions', 'Datos y permisos'), t('Access rules that live in the database and not only in hidden buttons.', 'Reglas de acceso que viven en la base de datos y no sólo en botones ocultos.'), 'BYD', ctx.caseUrl('byd-quality-portal', '#exploration')],
+    [t('Data and permissions', 'Datos y permisos'), t('Access rules that live in the database and not only in hidden buttons.', 'Reglas de acceso que viven en la base de datos y no sólo en botones ocultos.'), t('Quality Portal', 'Portal de Calidad'), ctx.caseUrl('quality-portal', '#exploration')],
     [t('Design QA', 'Design QA'), t('Time-zone errors, covered menus and broken dark mode found and fixed on the running product.', 'Errores de zona horaria, menús tapados y modo oscuro corregidos sobre el producto andando.'), 'Padel Hub', ctx.caseUrl('padel-hub', '#exploration')]
   ];
   return `<section class="sec sec-dark" id="design-and-code" aria-labelledby="br-h"><div class="wrap">
@@ -179,24 +179,24 @@ function skills(ctx) {
       [t('Product strategy', 'Estrategia de producto'), 'MODO YA', c('modo-ya', '#exploration')],
       [t('Information architecture', 'Arquitectura de información'), 'UcoBot', c('ucobot', '#flows')],
       [t('User flows', 'Flujos de usuario'), 'Padel Hub', c('padel-hub', '#flows')],
-      [t('Roles and permissions', 'Roles y permisos'), 'BYD', c('byd-quality-portal', '#flows')],
+      [t('Roles and permissions', 'Roles y permisos'), t('Quality Portal', 'Portal de Calidad'), c('quality-portal', '#flows')],
       [t('Interaction design', 'Diseño de interacción'), 'Ruta del Vino', c('ruta-del-vino', an('decisions', 'decisiones'))]
     ]],
     [t('UX/UI Design', 'Diseño UX/UI'), t('Clear, accessible interfaces for desktop and mobile, with words that guide each decision.', 'Interfaces claras y accesibles para escritorio y celular, con textos que guían cada decisión.'), [
       [t('Interface design in Figma', 'Diseño de interfaces en Figma'), 'UcoBot', c('ucobot')],
       [t('Prototyping', 'Prototipado'), 'Alcancía', c('alcancia', an('final-ui', 'ui'))],
-      [t('Responsive design', 'Diseño responsive'), 'BYD', c('byd-quality-portal', '#solution')],
+      [t('Responsive design', 'Diseño responsive'), t('Quality Portal', 'Portal de Calidad'), c('quality-portal', '#solution')],
       ['UX writing', 'Alcancía', c('alcancia')],
       [t('Accessibility', 'Accesibilidad'), 'Turno', c('turno')]
     ]],
     [t('Design Systems', 'Sistemas de diseño'), t('Tokens and components shared by design and code, documented and checked for contrast.', 'Tokens y componentes compartidos entre diseño y código, documentados y revisados en contraste.'), [
       [t('Design systems', 'Sistemas de diseño'), 'Padel Hub', c('padel-hub', '#design-system')],
-      [t('Component libraries', 'Librerías de componentes'), 'BYD', c('byd-quality-portal', '#design-system')],
+      [t('Component libraries', 'Librerías de componentes'), t('Quality Portal', 'Portal de Calidad'), c('quality-portal', '#design-system')],
       [t('Shared packages for two apps', 'Paquetes compartidos por dos apps'), 'MODO YA', c('modo-ya', '#implementation')],
       [t('Contrast audits', 'Auditorías de contraste'), 'UcoBot', c('ucobot', '#design-system')]
     ]],
     [t('Front-end Development', 'Desarrollo front-end'), t('Interfaces built in code, connected to real data and access rules.', 'Interfaces construidas en código, conectadas a datos y reglas de acceso reales.'), [
-      ['React, TypeScript', 'BYD', c('byd-quality-portal', '#implementation')],
+      ['React, TypeScript', t('Quality Portal', 'Portal de Calidad'), c('quality-portal', '#implementation')],
       ['Tailwind CSS, Vite', 'Padel Hub', c('padel-hub', '#implementation')],
       ['Next.js', 'UcoBot', c('ucobot', '#implementation')],
       ['Flutter, Supabase', 'MODO YA', c('modo-ya', '#implementation')],
@@ -208,7 +208,7 @@ function skills(ctx) {
       ['Agile, Scrum, Kanban', t('Résumé', 'CV'), cv],
       [t('Stakeholder management', 'Gestión de stakeholders'), 'MODO YA', c('modo-ya', '#research')],
       [t('Design handoff', 'Handoff de diseño'), 'Padel Hub', c('padel-hub', '#implementation')],
-      [t('Adoption and guides', 'Adopción y guías'), 'BYD', c('byd-quality-portal', '#implementation')]
+      [t('Adoption and guides', 'Adopción y guías'), t('Quality Portal', 'Portal de Calidad'), c('quality-portal', '#implementation')]
     ]]
   ];
   return `<section class="sec" id="skills" aria-labelledby="sk-h"><div class="wrap">
@@ -238,8 +238,8 @@ function about(ctx) {
     'Empecé en 2022 como product manager freelance: relevar requerimientos, ordenar prioridades y lograr que clientes y desarrolladores hablaran de lo mismo. En 2023 pasé a UX/UI y front-end, para decidir no sólo qué se construye sino cómo funciona.'
   )}</p>
 <p>${t(
-    'I approach a problem by looking at how people already work. In the BYD portal that meant keeping the spreadsheets the team trusted. In MODO YA, letting restaurants keep selling on WhatsApp. Several times the best decision was to change less.',
-    'Para encarar un problema miro cómo trabaja hoy la gente. En el portal de BYD eso significó mantener las planillas en las que el equipo confiaba. En MODO YA, dejar que los locales siguieran vendiendo por WhatsApp. Varias veces la mejor decisión fue cambiar menos.'
+    'I approach a problem by looking at how people already work. In the quality portal that meant keeping the spreadsheets the team trusted. In MODO YA, letting restaurants keep selling on WhatsApp. Several times the best decision was to change less.',
+    'Para encarar un problema miro cómo trabaja hoy la gente. En el portal de calidad eso significó mantener las planillas en las que el equipo confiaba. En MODO YA, dejar que los locales siguieran vendiendo por WhatsApp. Varias veces la mejor decisión fue cambiar menos.'
   )}</p>
 <p>${t(
     'I like products that have to work every day for people who didn’t choose them: a quality team, whoever runs a club, a rider between two deliveries. I enjoy sitting with the different areas involved, agreeing on the rules and then seeing the interface hold up.',
@@ -252,7 +252,7 @@ ${dl([[t('Based in', 'Ubicación'), t('Mendoza, Argentina (UTC−3)', 'Mendoza, 
 <div class="cr" id="career">
 <div class="cr-x"><h3>${t('Experience', 'Experiencia')}</h3><ol class="tm">${EXPERIENCE.map((e) => `<li><p class="tm-w">${pick(ctx, e.when)}</p><div><h4>${pick(ctx, e.role)}</h4><p class="tm-p">${pick(ctx, e.where)}</p><p class="tm-t">${pick(ctx, e.text)}</p></div></li>`).join('')}</ol></div>
 <div class="cr-e"><h3>${t('Education and certifications', 'Formación y certificaciones')}</h3><ul class="ed">${EDUCATION.map((e) => `<li><span class="ed-t">${pick(ctx, e.title)}</span><span class="ed-w">${e.where}</span><span class="ed-d">${pick(ctx, e.when)}</span>${e.cert ? `<a href="${cert(e.cert)}" target="_blank" rel="noopener">${t('Certificate', 'Certificado')}${icon('up')}<span class="vh">: ${pick(ctx, e.title)} (${t('PDF, opens in a new tab', 'PDF, se abre en otra pestaña')})</span></a>` : ''}</li>`).join('')}</ul>
-<p class="ab-dw">${cvLink(ctx, t('Download résumé', 'Descargar CV'), 'btn btn-o')}</p></div>
+<p class="ab-dw">${cvLink(ctx, t('Download résumé', 'Descargar CV'), 'btn btn-o')}${cvLink(ctx, t('Résumé in Spanish', 'CV en inglés'), 'tl', ctx.lang === 'en' ? 'es' : 'en')}</p></div>
 </div>
 </div></section>`;
 }
@@ -260,11 +260,10 @@ ${dl([[t('Based in', 'Ubicación'), t('Mendoza, Argentina (UTC−3)', 'Mendoza, 
 function contact(ctx) {
   const { t } = ctx;
   const other = ctx.lang === 'en' ? 'es' : 'en';
-  const cvOther = SITE.cv[other];
   return `<section class="sec sec-dark ctc" id="contact" aria-labelledby="ct-h"><div class="wrap">
 <header class="sh"><p class="sh-l">${t('Contact', 'Contacto')}</p><h2 id="ct-h">${t('Let’s build meaningful digital experiences together.', 'Construyamos juntos experiencias digitales con sentido.')}</h2></header>
 <div class="ctc-g"><div class="ctc-m"><a class="ctc-e" href="mailto:${SITE.email}">${SITE.email.replace('@', '<wbr/>@')}</a>
-<p class="ctc-a"><button type="button" class="btn btn-l" data-copy="${SITE.email}" data-ok="${t('Email copied', 'Correo copiado')}">${icon('copy')}${t('Copy email', 'Copiar correo')}</button>${ext(ctx, SITE.linkedin, 'LinkedIn', 'btn btn-lo')}${cvLink(ctx, t('Résumé in English', 'CV en español'), 'btn btn-lo')}<a class="btn btn-lo" href="${ctx.root}${cvOther.file}" download="${cvOther.download}" type="application/pdf" hreflang="${other}">${t('Résumé in Spanish', 'CV en inglés')}${icon('down')}</a></p></div>
+<p class="ctc-a"><button type="button" class="btn btn-l" data-copy="${SITE.email}" data-ok="${t('Email copied', 'Correo copiado')}">${icon('copy')}${t('Copy email', 'Copiar correo')}</button>${ext(ctx, SITE.linkedin, 'LinkedIn', 'btn btn-lo')}${cvLink(ctx, t('Résumé in English', 'CV en español'), 'btn btn-lo')}${cvLink(ctx, t('Résumé in Spanish', 'CV en inglés'), 'btn btn-lo', other)}</p></div>
 <dl class="ctc-d"><div><dt>${t('Location', 'Ubicación')}</dt><dd>Mendoza, Argentina</dd></div><div><dt>${t('Work', 'Modalidad')}</dt><dd>${t('Remote, open to international opportunities', 'Remoto, con apertura a oportunidades internacionales')}</dd></div><div><dt>${t('Time zone', 'Zona horaria')}</dt><dd data-overlap data-one="${esc(t('It’s {time} in Mendoza. With your time zone we share about {h} working hours a day.', 'En Mendoza son las {time}. Con tu zona horaria compartimos unas {h} horas laborales por día.'))}" data-same="${esc(t('It’s {time} in Mendoza, the same time as where you are.', 'En Mendoza son las {time}, la misma hora que en tu zona.'))}">${t('UTC−3. Seven to eight shared working hours with New York, four to five with Central Europe.', 'UTC−3. Siete a ocho horas laborales en común con Nueva York, cuatro a cinco con Europa Central.')}</dd></div></dl></div>
 </div></section>`;
 }

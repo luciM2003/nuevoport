@@ -44,14 +44,14 @@ export const FEATURED = [
     ]
   },
   {
-    slug: 'byd-quality-portal',
+    slug: 'quality-portal',
     stack: ['Figma', 'React', 'TypeScript', 'Supabase', 'Recharts'],
-    name: { en: 'BYD Quality Portal', es: 'Portal de Calidad BYD' },
-    type: { en: 'Enterprise platform, automotive', es: 'Plataforma empresarial, automotriz' },
+    name: { en: 'Quality Portal', es: 'Portal de Calidad' },
+    type: { en: 'Quality management system for car dealerships', es: 'Sistema de gestión para concesionarios' },
     claim: { en: 'Four dashboards and six spreadsheets, replaced by one portal.', es: 'Cuatro tableros y seis planillas, reemplazados por un portal.' },
     text: {
-      en: 'Quality data for an official BYD dealership lived in files updated by hand. The portal reads those same files, shows each role only what it needs and moves unhappy customers to the top.',
-      es: 'La información de calidad de un concesionario oficial BYD vivía en archivos que se actualizaban a mano. El portal lee esos mismos archivos, le muestra a cada rol lo que necesita y pone primero a los clientes disconformes.'
+      en: 'Quality data for an official car dealership lived in files updated by hand. The portal reads those same files, shows each role only what it needs and moves unhappy customers to the top.',
+      es: 'La información de calidad de un concesionario oficial de autos vivía en archivos que se actualizaban a mano. El portal lee esos mismos archivos, le muestra a cada rol lo que necesita y pone primero a los clientes disconformes.'
     },
     facts: [
       [R, { en: 'End-to-end UX/UI and development', es: 'UX/UI y desarrollo de punta a punta' }],

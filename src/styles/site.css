@@ -474,7 +474,7 @@ main:focus { outline: none; }
 .ed a { grid-column: 2; grid-row: 2; justify-self: end; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: .9375rem; color: var(--green); }
 .ed a .ic { width: .95em; height: .95em; transition: transform .3s var(--ease); }
 .ed a:hover .ic { transform: translate(2px, -2px); }
-.ab-dw { margin-top: 28px; }
+.ab-dw { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 
 /* ---------------------------------------------------------------- contacto */
 .ctc { margin-top: 0; }
@@ -899,7 +899,8 @@ figcaption b { font-weight: 600; color: var(--ink); }
   .shw-b { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
 }
 /* El nombre ya encabeza el inicio: en pantallas angostas la marca queda sola y el menú respira. */
-@media (max-width: 560px) { .hd-b > span { display: none; } .av-s { display: none; } }
+/* En el celular el encabezado muestra sólo el logo; el nombre queda para los lectores de pantalla. */
+@media (max-width: 560px) { .hd-b > span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .av-s { display: none; } }
 @media (max-width: 380px) {
   .pf a { grid-template-columns: 96px minmax(0, 1fr); }
   .ov { grid-template-columns: 1fr; }

@@ -53,7 +53,7 @@ const COVERS = {
       ['ph', [f('uco-inbox', 0), f('uco-order', 1, 2)], 8.5, 11, 18.8, 8, 14, 46]
     ]
   },
-  'byd-quality-portal': {
+  'quality-portal': {
     bg: 'radial-gradient(90% 130% at 20% 0,#6db3ee 0,#2a72bb 42%,#174b83 100%)',
     solid: '#2166ab',
     deco: 'floor',
@@ -64,8 +64,8 @@ const COVERS = {
       { en: 'Audits with their detail', es: 'Auditorías con su detalle' }
     ],
     layers: [
-      ['lt', [f('byd-overview', 0), f('byd-early-detection', 1), f('byd-audits', 2)], 8, 6.4, 70, 8, 22, 124],
-      ['ph', [f('byd-m-overview', 0), f('byd-m-early-detection', 1, 2)], 74.5, 12.5, 18.6, 47, 44, 44]
+      ['lt', [f('calidad-overview', 0), f('calidad-early-detection', 1), f('calidad-audits', 2)], 8, 6.4, 70, 8, 22, 124],
+      ['ph', [f('calidad-m-overview', 0), f('calidad-m-early-detection', 1, 2)], 74.5, 12.5, 18.6, 47, 44, 44]
     ]
   },
   'padel-hub': {

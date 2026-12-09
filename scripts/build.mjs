@@ -11,18 +11,18 @@ import { casePage } from '../src/pages/case.mjs';
 import { page } from '../src/pages/layout.mjs';
 import modoya from '../src/cases/modo-ya.mjs';
 import ucobot from '../src/cases/ucobot.mjs';
-import byd from '../src/cases/byd-quality-portal.mjs';
+import qualityPortal from '../src/cases/quality-portal.mjs';
 import padel from '../src/cases/padel-hub.mjs';
 import { turno, rutaDelVino, alcancia, conceptId } from '../src/cases/concepts.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const CASES = [modoya, ucobot, byd, padel, turno, rutaDelVino, alcancia];
+export const CASES = [modoya, ucobot, qualityPortal, padel, turno, rutaDelVino, alcancia];
 export const LANGS = ['en', 'es'];
 
 // Direcciones del sitio anterior que pueden estar compartidas.
 const OLD = {
   'casos/modo-ya.html': 'modo-ya',
-  'casos/byd-calidad.html': 'byd-quality-portal',
+  'casos/byd-calidad.html': 'quality-portal',
   'casos/padel-hub.html': 'padel-hub',
   'casos/turno.html': 'turno',
   'casos/ruta-del-vino.html': 'ruta-del-vino',
@@ -107,6 +107,19 @@ export function build() {
 <body><p><a href="${en}">${name}</a></p></body></html>
 `
     );
+  }
+
+  // El caso del portal de calidad cambió de dirección: las anteriores llevan a la nueva.
+  for (const [old, lang] of [['work/byd-quality-portal/index.html', 'en'], ['es/proyectos/byd-quality-portal/index.html', 'es']]) {
+    const to = SITE.base + casePath(lang, 'quality-portal');
+    const name = CASES.find((c) => c.slug === 'quality-portal').name[lang];
+    write(old, `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>${name} | Lucía Miranda</title>
+<meta name="robots" content="noindex"/><link rel="canonical" href="${SITE.origin}${to}"/>
+<script>location.replace('${to}'+location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${to}"/></head>
+<body><p><a href="${to}">${name}</a></p></body></html>
+`);
   }
 
   const today = new Date().toISOString().slice(0, 10);

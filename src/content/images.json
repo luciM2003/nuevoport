@@ -79,7 +79,7 @@
       640
     ]
   },
-  "byd-aftersales": {
+  "calidad-aftersales": {
     "w": 2880,
     "h": 1800,
     "widths": [
@@ -88,7 +88,7 @@
       1800
     ]
   },
-  "byd-audits": {
+  "calidad-audits": {
     "w": 2880,
     "h": 1800,
     "widths": [
@@ -97,7 +97,7 @@
       1800
     ]
   },
-  "byd-early-detection": {
+  "calidad-early-detection": {
     "w": 2880,
     "h": 1800,
     "widths": [
@@ -106,7 +106,7 @@
       1800
     ]
   },
-  "byd-m-early-detection": {
+  "calidad-m-early-detection": {
     "w": 1170,
     "h": 2532,
     "widths": [
@@ -114,7 +114,7 @@
       640
     ]
   },
-  "byd-m-overview": {
+  "calidad-m-overview": {
     "w": 1170,
     "h": 2532,
     "widths": [
@@ -122,7 +122,7 @@
       640
     ]
   },
-  "byd-overview": {
+  "calidad-overview": {
     "w": 2880,
     "h": 1800,
     "widths": [
@@ -131,7 +131,7 @@
       1800
     ]
   },
-  "byd-surveys": {
+  "calidad-surveys": {
     "w": 2880,
     "h": 1800,
     "widths": [
@@ -140,18 +140,9 @@
       1800
     ]
   },
-  "byd-sync": {
+  "calidad-sync": {
     "w": 2880,
     "h": 1800,
-    "widths": [
-      720,
-      1200,
-      1800
-    ]
-  },
-  "byd-users": {
-    "w": 2160,
-    "h": 1350,
     "widths": [
       720,
       1200,
@@ -392,18 +383,18 @@
     ]
   },
   "portrait": {
-    "w": 1206,
-    "h": 1425,
+    "w": 864,
+    "h": 1184,
     "widths": [
       480,
       720,
-      960,
+      864,
       1200
     ]
   },
   "portrait-face": {
-    "w": 370,
-    "h": 370,
+    "w": 520,
+    "h": 520,
     "widths": [
       160,
       240,

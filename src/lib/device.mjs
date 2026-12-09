@@ -11,7 +11,7 @@ const STATUS = '<svg viewBox="0 0 62 14" aria-hidden="true" focusable="false"><p
 // over: la captura ya dejó el espacio; own: la captura la trae; strip: va una franja propia arriba.
 const BAR = [
   [/^modoya-[cr]-/, { mode: 'over', fg: '#111214', time: '20:14' }],
-  [/^byd-m-/, { mode: 'strip', fg: '#fff', bg: 'linear-gradient(90deg,#17528a,#2266ac 50%,#3a9ee7)', time: '10:32' }],
+  [/^calidad-m-/, { mode: 'strip', fg: '#fff', bg: 'linear-gradient(90deg,#17528a,#2266ac 50%,#3a9ee7)', time: '10:32' }],
   [/^padel-m-/, { mode: 'strip', fg: '#0d0e10', bg: '#f9f9f9', time: '18:05' }],
   [/^(turno|vino|alcancia)-/, { mode: 'own' }],
   [/^uco-/, { mode: 'own', island: true }]

@@ -4,9 +4,10 @@ import { esc, icon } from '../lib/html.mjs';
 // Monograma: "LM" en Faustina SemiBold pasado a contornos y centrado a ojo (la M pesa más que la L).
 const MARK = '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="32" fill="currentColor"/><path fill="#f3f4f1" d="M11.69 41.49L11.69 39.96L14.13 39.38L14.13 24.1L11.69 23.52L11.69 21.99L20.33 21.99L20.33 23.58L17.8 24.1L17.8 39.2L19.84 39.44L23.34 39.44L24.09 36.1L25.89 36.1L25.89 41.49ZM27.07 41.49L27.07 39.96L29.35 39.41L29.35 24.04L27.43 23.65L27.43 21.99L34.41 21.99L38.59 35.59L38.95 37.31L39.07 37.31L39.46 35.59L43.59 21.99L50.81 21.99L50.81 23.68L48.61 24.07L48.61 39.41L51.05 39.93L51.05 41.49L42.53 41.49L42.53 39.93L44.94 39.41L44.94 27.56L45.03 26.74L44.7 26.74L40.04 41.49L37.03 41.49L32.18 26.74L31.85 26.74L31.91 27.53L31.91 39.41L34.32 39.96L34.32 41.49Z"/></svg>';
 
-export function cvLink(ctx, label, cls) {
-  const cv = SITE.cv[ctx.lang];
-  return `<a class="${cls}" href="${ctx.root}${cv.file}" download="${cv.download}" type="application/pdf">${label}${icon('down')}</a>`;
+// CV en el idioma de la página, o en el otro idioma si se pasa `lang`.
+export function cvLink(ctx, label, cls, lang = ctx.lang) {
+  const cv = SITE.cv[lang];
+  return `<a class="${cls}" href="${ctx.root}${cv.file}" download="${cv.download}" type="application/pdf"${lang === ctx.lang ? '' : ` hreflang="${lang}"`}>${label}${icon('down')}</a>`;
 }
 
 function header(ctx, altUrl, current) {
@@ -109,7 +110,7 @@ export const PERSON = (ctx) => ({
   name: 'Lucía Miranda',
   jobTitle: ctx.t('UX/UI Designer, Product Designer & Front-end Developer', 'Diseñadora UX/UI, de Producto y Desarrolladora Front-end'),
   url: SITE.origin + SITE.base,
-  image: ctx.abs('assets/img/portrait-960.webp'),
+  image: ctx.abs('assets/img/portrait-864.webp'),
   email: `mailto:${SITE.email}`,
   sameAs: [SITE.linkedin],
   address: { '@type': 'PostalAddress', addressLocality: 'Mendoza', addressCountry: 'AR' },

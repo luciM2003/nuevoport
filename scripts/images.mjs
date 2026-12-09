@@ -22,10 +22,12 @@ const LEAD = [480, 960, 1440, 1920]; // la primera pieza del archivo se ve a 990
 
 
 const MANIFEST = {
-  // Retrato de estudio. En el hero se ve recortado por object-fit: cover, más ancho que su columna.
-  portrait: { src: 'images/lucia.jpg', widths: [480, 720, 960, 1200] },
+  // Retrato de estudio (blanco y negro). En el hero se ve recortado por object-fit: cover.
+  // El original mide 864 px; la versión de 1200 (para pantallas 2x) se agranda con Lanczos y
+  // un enfoque suave, que se ve más nítido que dejar que el navegador estire la de 864.
+  portrait: { src: 'images/byn.jpg', widths: [480, 720, 864], hd: [1200] },
   // Recorte de la cara para el avatar del celular: se ve nítido sin agrandar la foto completa.
-  'portrait-face': { src: 'images/lucia.jpg', crop: { left: 385, top: 225, width: 370, height: 370 }, widths: [160, 240, 370] },
+  'portrait-face': { src: 'images/byn.jpg', crop: { left: 160, top: 110, width: 520, height: 520 }, widths: [160, 240, 370] },
 
   // MODO YA: pantallas de las apps reales, con datos de muestra (ver README).
   'modoya-c-home': { src: CAP + 'modoya-c-home.webp', widths: PHONE },
@@ -57,15 +59,14 @@ const MANIFEST = {
   'uco-bots': { src: CAP + 'uco-bots.webp', crop: { left: 8, top: 14, width: 1490, height: 716 }, widths: [720, 1200] },
   'uco-flows': { src: CAP + 'uco-flows.webp', crop: { left: 8, top: 8, width: 1484, height: 690 }, widths: [720, 1200] },
 
-  'byd-overview': { src: CAP + 'byd-overview.webp', widths: SCREEN },
-  'byd-early-detection': { src: CAP + 'byd-early-detection.webp', widths: SCREEN },
-  'byd-surveys': { src: CAP + 'byd-surveys.webp', widths: SCREEN },
-  'byd-aftersales': { src: CAP + 'byd-aftersales.webp', widths: SCREEN },
-  'byd-audits': { src: CAP + 'byd-audits.webp', widths: SCREEN },
-  'byd-sync': { src: CAP + 'byd-sync.webp', widths: SCREEN },
-  'byd-users': { src: 'images/casos/byd-admin-usuarios.jpg', widths: SCREEN },
-  'byd-m-overview': { src: CAP + 'byd-m-overview.webp', widths: PHONE },
-  'byd-m-early-detection': { src: CAP + 'byd-m-early-detection.webp', widths: PHONE },
+  'calidad-overview': { src: CAP + 'calidad-overview.webp', widths: SCREEN },
+  'calidad-early-detection': { src: CAP + 'calidad-early-detection.webp', widths: SCREEN },
+  'calidad-surveys': { src: CAP + 'calidad-surveys.webp', widths: SCREEN },
+  'calidad-aftersales': { src: CAP + 'calidad-aftersales.webp', widths: SCREEN },
+  'calidad-audits': { src: CAP + 'calidad-audits.webp', widths: SCREEN },
+  'calidad-sync': { src: CAP + 'calidad-sync.webp', widths: SCREEN },
+  'calidad-m-overview': { src: CAP + 'calidad-m-overview.webp', widths: PHONE },
+  'calidad-m-early-detection': { src: CAP + 'calidad-m-early-detection.webp', widths: PHONE },
 
   'padel-m-home': { src: CAP + 'padel-m-home.webp', widths: PHONE },
   'padel-m-slots': { src: CAP + 'padel-m-slots.webp', widths: PHONE },
@@ -134,8 +135,11 @@ for (const [name, def] of Object.entries(MANIFEST)) {
   const meta = await sharp(buf).metadata();
   const widths = def.widths.filter((w) => w <= meta.width);
   if (!widths.length) widths.push(meta.width);
+  // `hd`: anchos mayores que el original, sólo donde se comprobó que se ven mejor.
+  for (const w of def.hd || []) if (w > meta.width) widths.push(w);
   for (const w of widths) {
-    const r = sharp(buf).resize({ width: w, kernel: 'lanczos3' });
+    let r = sharp(buf).resize({ width: w, kernel: 'lanczos3' });
+    if (w > meta.width) r = r.sharpen({ sigma: 0.8, m1: 0.6, m2: 2 });
     await r.clone().avif({ quality: name.startsWith("portrait") ? 70 : 58, effort: 6, chromaSubsampling: '4:4:4' }).toFile(path.join(OUT, `${name}-${w}.avif`));
     await r.clone().webp({ quality: name.startsWith("portrait") ? 90 : 82, effort: 6 }).toFile(path.join(OUT, `${name}-${w}.webp`));
   }

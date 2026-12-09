@@ -32,4 +32,6 @@ After editing anything in `src`, run `npm run build && npm test` and commit the 
 - Covers and case studies show real product interfaces inside devices drawn in CSS (`src/lib/device.mjs`). Covers play their story in steps only while visible, can be paused, and start still when the system asks for reduced motion or data saving.
 - MODO YA screens were captured from the real apps running with sample data and no server: restaurants, people and orders are fictional. The food photos inside them are the brand's own cut-outs.
 - Concept prototypes (`casos/prototipos`) follow the site language. Their photos come from Wikimedia Commons under open licenses; credits are listed in the side panel of each prototype and in `images/fotos/CREDITOS.md`.
+- The résumé PDFs in `cv/` are generated from `src/content/cv.mjs` with `npm run cv` (two A4 pages, real text, links to each case). Edit the content there, never the PDFs.
+- The quality portal screens come from a demo version with the client’s brands removed.
 - Masters live in `images/capturas`; `npm run images` produces the AVIF and WebP versions in `assets/img`.
